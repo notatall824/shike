@@ -1,5 +1,5 @@
 // 食刻 PWA：网络优先拿新版，离线时用缓存打开。相对路径适配子路径部署。
-const CACHE = 'shike-v6';
+const CACHE = 'shike-v7';
 const ASSETS = ['./', 'index.html', 'images.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

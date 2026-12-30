@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#154b39"><meta name="description" content="食刻：先测你的饮食人格，再让菜单按增肌/减脂/健康日常目标排好。180 道菜谱、冰箱配餐、口味DNA、省钱账本，免费测人格，¥9.9 买断专属饮食档案。"><meta property="og:type" content="website"><meta property="og:title" content="食刻 · 这顿吃什么"><meta property="og:description" content="测测你的饮食人格：猎奇尝鲜家还是蛋白冲锋手？免费测试+分享图，完整版按目标排好一周菜单。"><meta property="og:image" content="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="食刻"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>食刻 · 这顿吃什么｜饮食人格测试</title><style>
+<meta name="theme-color" content="#154b39"><meta name="description" content="食刻：60秒测出你的吃饭人格，免费诊断3个饮食问题，30天菜单+省钱计划直接排好。¥9.9一次买断。"><meta property="og:type" content="website"><meta property="og:title" content="食刻 · 这顿吃什么"><meta property="og:description" content="测测你的饮食人格：猎奇尝鲜家还是蛋白冲锋手？免费测试+分享图，完整版按目标排好一周菜单。"><meta property="og:image" content="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="食刻"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>食刻 · 这顿吃什么｜饮食人格测试</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#f6f7f2;--ink:#15291f;--dim:#6c786e;--green:#19734f;--light:#e6f3e8;--line:#e9ede6;--p:18px}
 body{background:#e5ebe3;font:14px/1.52 -apple-system,BlinkMacSystemFont,Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;min-width:0;border:none;background:none;padding:0}button{cursor:pointer;text-align:inherit;touch-action:manipulation}button:active{opacity:.77}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4aa67e;outline-offset:1px}img{object-fit:cover;width:100%;display:block}svg{vertical-align:middle;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.9px}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:16px}strong{font-size:15px}small,.dim{color:var(--dim);font-size:12px}.green{color:var(--green)}.muted,.note{font-size:12px;color:var(--dim);line-height:1.75}.note{margin-top:13px}.alert{color:#ae541f}.row,.line,.center,.title,header,nav,.chip,.circle,.mini,.cta,.tag,.tick,.seg,.fav{display:flex;align-items:center;gap:8px}.line,.title,header{justify-content:space-between}.center,.circle,.chip,.tag,.tick,.cta,.seg,.fav{justify-content:center}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:10px}.full{width:100%}.top{margin-top:14px}.end{margin-bottom:14px}.mini{gap:3px;font-size:13px;color:var(--green);font-weight:550;min-height:34px}.title{margin:14px 0 8px;min-height:32px}header{height:65px}.card{background:white;border-radius:19px;padding:16px;box-shadow:0 2px 7px #17280f03}.soft{background:var(--light)!important;color:var(--green)!important}.tag,.chip{display:inline-flex;border-radius:14px;font-size:12px;padding:4px 9px;gap:5px;background:#eff2eb;color:#465548}.chip{border-radius:24px;font-weight:550;padding:9px 14px;font-size:13px}.active,.cta,.checked{background:var(--green)!important;color:white!important}.cta{border-radius:16px;font-size:15px;font-weight:bold;padding:0 16px;min-height:47px}.cta.soft{background:var(--light)!important;color:var(--green)!important}.circle,.tick,.fav{border-radius:50%;height:36px;width:36px;background:#f2f5ef;flex-shrink:0}.tick{height:31px;width:31px;border:1.5px solid #d5e4d7;background:#fafcf8;color:var(--green)}.checked{border-color:transparent}.block{padding:13px 0;border-bottom:1px solid var(--line)}.block:last-child{border:none}.seg{padding:4px;background:#e8ede5;border-radius:16px;gap:2px}.seg button{flex:1;text-align:center;padding:8px 0;font-size:13px;border-radius:12px}.seg .current{background:white;box-shadow:0 2px 4px #1231;font-weight:bold}.bar{margin-top:6px;background:#edf1eb;border-radius:10px;height:6px;overflow:hidden}.bar div{height:100%;border-radius:10px}
@@ -364,6 +364,77 @@ img[data-sk]{background:#eef3e6}
 .libChips .chip{padding:6px 11px;font-size:13px}
 .nutriTags .healthOk{background:#e3f2df;color:#2e6b34}
 .nutriTags .healthOcc{background:#fdf0d8;color:#8a6420}
+
+/* 购买欲望层：单承诺首屏 / 诊断漏斗 / 锁定预览 / 首页减法 */
+.desireHero{text-align:center;padding:6px 2px 2px}
+.desireFood{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;margin-bottom:-26px}
+.desireFoodImg{width:100%;height:92px;object-fit:cover;border-radius:18px}
+.desireFoodImg:nth-child(2){height:112px}
+.desireMascot{position:relative;z-index:1}
+.desireMascot .sprout{width:88px;height:auto;display:block;margin:0 auto}
+.desireHero h1{font-size:35px;line-height:1.2;margin:6px 0 10px;color:#154b39;letter-spacing:.5px}
+.desireSub{font-size:15px;line-height:1.65;color:#42544a;margin:0 0 14px}
+.desireSave{display:flex;align-items:center;justify-content:center;gap:12px;background:#154b39;color:#fff9e9;border-radius:20px;padding:13px 16px;margin:0 0 14px}
+.desireSave b{font-size:42px;color:#ffda72;line-height:1}
+.desireSave span{text-align:left;font-size:13px;line-height:1.5;font-weight:700}
+.diagHead{text-align:center;padding:8px 2px 14px}
+.diagHead small{color:#c94f4f;font-weight:900;letter-spacing:2px}
+.diagHead h1{font-size:32px;line-height:1.25;color:#154b39;margin:8px 0}
+.diagHead p{color:#42544a;line-height:1.65;margin:0}
+.idGrid{display:grid;gap:10px}
+.idCard{display:flex;align-items:center;gap:13px;text-align:left;background:#fff;border:2px solid #e3ecdd;border-radius:20px;padding:15px 16px;width:100%}
+.idCard:active{border-color:#154b39;background:#f4f9ef}
+.idIcon{font-size:30px;flex:none}
+.idCard b{display:block;font-size:17px;color:#154b39}
+.idCard small{display:block;color:#7a8a7d;font-size:13px;margin-top:3px;line-height:1.45}
+.idGo{font-size:22px;color:#154b39;font-weight:900}
+.diagHero{text-align:center;border-radius:24px;padding:20px 16px 16px}
+.diagHero .pAvatar{display:block;margin:0 auto}
+.diagHero small{color:#68785d;font-weight:700}
+.diagHero h1{font-size:36px;color:#154b39;margin:4px 0 2px}
+.rarityPill{display:inline-block;background:#154b39;color:#ffda72;font-weight:900;border-radius:999px;padding:6px 14px;margin-top:8px;font-size:13.5px}
+.diagH{font-size:20px;color:#154b39;margin:20px 0 10px}
+.problemCard{display:flex;gap:12px;background:#fff;border:1.5px solid #f0dfae;border-radius:18px;padding:14px 15px;margin-top:9px}
+.probNo{flex:none;width:28px;height:28px;border-radius:50%;background:#c94f4f;color:#fff;font-weight:900;display:grid;place-items:center}
+.problemCard b{color:#7a2e1d;font-size:15.5px}
+.problemCard p{margin:5px 0 0;color:#5c4a3a;font-size:13.5px;line-height:1.65}
+.diagProj b{font-size:24px!important;color:#c94f4f!important}
+.lockedPreview{position:relative;margin-top:10px}
+.lockDay{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e3ecdd;border-radius:14px;padding:11px 14px;margin-top:7px;color:#84917f}
+.blurBar{flex:1;height:14px;border-radius:7px;background:linear-gradient(90deg,#dcebd2,#f3e5c3,#dcebd2);filter:blur(2px)}
+.lockOverlay{position:absolute;inset:auto 0 0 0;background:linear-gradient(180deg,transparent,#154b39 38%);color:#fff9e9;border-radius:0 0 18px 18px;padding:44px 16px 15px;text-align:center}
+.lockOverlay b{display:block;font-size:17px;color:#ffda72}
+.lockOverlay small{display:block;margin-top:5px;line-height:1.55;color:#e6f3e8}
+.payThree{display:grid;gap:10px;margin-top:14px;text-align:left}
+.payThree>div{background:#ffffff14;border:1px solid #ffffff2b;border-radius:16px;padding:13px 15px}
+.payThree b{color:#ffda72}
+.payThree ul{margin:8px 0 0;padding:0;list-style:none}
+.payThree li{padding:5px 0;font-size:13.5px;line-height:1.55;border-top:1px dashed #ffffff26}
+.payThree p{margin:7px 0 0;font-size:13.5px;line-height:1.65}
+.desireHome{display:block;background:linear-gradient(150deg,#fff9e9,#eef7e9)}
+.desireHomeTop{display:flex;gap:10px;align-items:center}
+.desireHomeTop .sprout{width:62px;height:auto;flex:none}
+.desireHomeTop b{color:#154b39;font-size:16px}
+.desireHomeTop p{margin:3px 0;font-size:13px;line-height:1.5;color:#42544a}
+.desireHomeTop small{color:#7a8a7d;font-size:12px}
+.desireToday{display:flex;gap:13px;align-items:center;background:#fff;border-radius:20px;padding:11px;margin-top:13px}
+.desireDish{flex:none;padding:0;background:none;border:none}
+.desireDish img{width:118px;height:118px;object-fit:cover;border-radius:16px;display:block}
+.desireToday small{color:#c94f4f;font-weight:900}
+.desireToday h2{font-size:21px;color:#154b39;margin:3px 0;line-height:1.3}
+.desireToday p{margin:0;color:#68785d;font-size:12.5px}
+.desireSaveLine{margin-top:7px;font-size:13.5px;color:#42544a}
+.desireSaveLine b{color:#c94f4f;font-size:19px}
+.desireMain{width:100%;background:#154b39;color:#fff9e9;border:none;border-radius:999px;padding:16px;font-size:17px;font-weight:900;margin-top:13px;box-shadow:0 8px 20px #154b3933}
+.desireProg{background:#154b39;color:#fff9e9;border-radius:18px;padding:14px 15px;margin-top:13px}
+.desireProg b{color:#ffda72}
+.desireProg p{margin:6px 0 10px;font-size:13.5px;line-height:1.55;color:#e6f3e8}
+.desireProgBtn{background:#ffda72;color:#593808;border:none;border-radius:999px;padding:11px 18px;font-weight:900;font-size:14.5px;width:100%}
+.desireFold{background:#fff;border:1.5px solid #e3ecdd;border-radius:18px;padding:13px 15px;margin-top:12px}
+.desireFold summary{font-weight:900;color:#154b39;font-size:15px;cursor:pointer;list-style:none}
+.desireFold summary::-webkit-details-marker{display:none}
+.desireFold summary::after{content:'展开 ▾';float:right;color:#84917f;font-size:12.5px}
+.desireFold[open ] summary::after{content:'收起 ▴'}
 </style></head><body><div id="app"><main><div class="skSkel"><div class="skLogo">🥗 食刻</div><p>这顿吃什么，不用想——正在给你安排…</p><div class="skBar"></div><div class="skBar short"></div></div></main><nav></nav><div id="toast" role="status"></div></div><dialog aria-labelledby="sheetTitle"><div class="sheet"></div></dialog><script>
 const images={};
 /*
@@ -6673,6 +6744,319 @@ cards=function(){
  }).join('')
  const el=document.querySelector('#libCount');if(el)el.textContent='共 '+count+' 道'
  return s?`<div class="collection">${s}</div>`:`<div class="empty">暂无匹配食谱，换个组合试试${action('查看全部','clearLibF()','soft top')}</div>`
+}
+
+// ===== 购买欲望层：一个承诺 + 60秒诊断漏斗 + 欲望峰值付费 =====
+// 诊断结论：卖点太多=没卖点，免费给够却没好奇缺口，付费回报抽象。
+// 解法：问题免费告诉你，解法付费给全。身份→人格→3个问题→30天预计改变→锁定预览。
+const IDENTITIES=[
+ {id:'student',icon:'🎓',name:'学生党 · 想省钱',pain:'外卖一顿26，一个月吃掉半个月生活费',aim:'节省餐费',protein:95,
+  prefs:{budget:17,energy:1850,pct:[25,50,25],snack:true,minutes:20}},
+ {id:'fatloss',icon:'🔥',name:'减脂 · 怕挨饿',pain:'少吃就饿，饿了就崩，崩了就放弃',aim:'减脂',protein:125,
+  prefs:{budget:35,energy:1650,pct:[32,43,25],snack:true,minutes:25}},
+ {id:'muscle',icon:'💪',name:'增肌 · 总吃不够',pain:'练得很勤，蛋白和热量总差一截',aim:'增肌',protein:170,
+  prefs:{budget:48,energy:2600,pct:[32,43,25],snack:true,minutes:30}},
+ {id:'bento',icon:'🍱',name:'上班族 · 带饭',pain:'中午排队点外卖，又贵又油还费时',aim:'规律吃饭',protein:105,
+  prefs:{budget:32,energy:2000,pct:[28,45,27],snack:false,minutes:30}},
+ {id:'healthy',icon:'🌿',name:'就想健康吃',pain:'知道要吃好，就是每天不知道吃什么',aim:'规律吃饭',protein:90,
+  prefs:{budget:38,energy:2000,pct:[25,50,25],snack:true,minutes:30}}]
+const identityById=id=>IDENTITIES.find(x=>x.id===id)||IDENTITIES[4]
+let funnelActive=false,diagCur=null
+function funnelStart(){
+ show('60秒诊断',`<div class="diagHead"><small>第 1 步 · 选身份</small>
+ <h1>你现在最头疼<br>哪件事？</h1><p>选完测吃饭人格，免费告诉你3个饮食问题，30天菜单直接排好。</p></div>
+ <div class="idGrid">${IDENTITIES.map(x=>btn(`<span class="idIcon">${x.icon}</span><span class="grow"><b>${x.name}</b><small>${x.pain}</small></span><span class="idGo">→</span>`,`chooseIdentity("${x.id}")`,'idCard')).join('')}</div>
+ <p class="note center">不用注册 · 约60秒 · 问题免费看，解法再决定买不买</p>`)
+}
+function chooseIdentity(id){
+ const x=identityById(id)
+ db.identity={id,at:Date.now()}
+ db.prefs={...db.prefs,...structuredClone(x.prefs),skip:[...db.prefs.skip]}
+ pCheck={budget:x.prefs.budget,snack:x.prefs.snack,skip:[...db.prefs.skip],aim:x.aim}
+ pAnswers=[];pCurrent=null;funnelActive=true;save()
+ personaQuiz(0)
+}
+const _personaCheckDesire=personaCheck
+personaCheck=function(){
+ if(funnelActive&&pAnswers.length===PQS.length){diagnosisResult();return}
+ _personaCheckDesire()
+}
+function diagProblems(built,x,st){
+ const p=built.persona,pool=[]
+ const takeoutDay=68,saveDay=Math.max(0,takeoutDay-st.avgCost)
+ pool.push({w:x.id==='student'?10:6,t:'💸 钱花在哪了，自己都说不清',
+  d:`按外卖三餐约 ¥${takeoutDay}/天估算，一个月约 ¥${takeoutDay*30}；你的计划日均食材约 ¥${st.avgCost.toFixed(0)}，照着吃预计省约 ¥${Math.round(saveDay*30)}/月（估算）。`})
+ const gap=Math.round(x.protein-st.avgProtein)
+ pool.push({w:(x.id==='muscle'||x.id==='fatloss')?10:5,
+  t:gap>8?`🥩 蛋白还差约 ${gap}g/天`:'🥩 蛋白总量够，分布容易偏科',
+  d:gap>8?`你的目标约 ${x.protein}g/天，普通吃法很容易差一截。计划已把蛋白顶到日均约 ${Math.round(st.avgProtein)}g，再靠加餐补齐缺口。`
+   :`计划日均蛋白约 ${Math.round(st.avgProtein)}g，关键是每餐都分到，别全堆在晚餐。`})
+ pool.push({w:st.veg<300?9:4,t:st.veg<300?`🥬 蔬菜差约 ${Math.round(300-st.veg)}g/天`:'🥬 蔬菜够了，水果和奶容易漏',
+  d:st.veg<300?`膳食指南建议蔬菜约300g/天，你的计划样本约 ${Math.round(st.veg)}g/天，缺口已用补齐加餐堵上。`
+   :'蔬菜覆盖不错，水果、奶和豆坚果最容易被忘，计划里已轮着安排。'})
+ pool.push({w:(p.id==='speedy'||p.id==='explorer')?8:5,t:'🤯 每天纠结吃什么，太耗人了',
+  d:`「${p.name}」的盲点是：${p.blind}30天提前排好，你只负责照着吃。`})
+ pool.push({w:x.id==='bento'?9:4,t:'🍱 中午那顿最容易失控',
+  d:'排队、外卖、凑合，三选一。计划把午餐提前定好，带饭和食堂都有方案。'})
+ pool.push({w:st.variety<35?7:3,t:'🔁 吃来吃去就那几样',
+  d:`一周样本约 ${st.variety} 种食材，种类越窄越容易腻、越容易偏科。30天计划会把种类拉开。`})
+ return pool.sort((a,b)=>b.w-a.w).slice(0,3)
+}
+function diagnosisData(){
+ const x=identityById(db.identity?.id)
+ if(!pCheck)pCheck={budget:x.prefs.budget,snack:x.prefs.snack,skip:[...db.prefs.skip],aim:x.aim}
+ let built=personaBuild(pSeed)
+ if(!built.week){pCheck={...pCheck,budget:pCheck.budget+10};built=personaBuild(pSeed+31)}
+ if(!built.week)return null
+ const week=built.week,perDay=week.map(l=>totals(l))
+ const st={avgCost:sum(perDay.map(a=>a[4]))/7,avgKcal:sum(perDay.map(a=>a[0]))/7,
+  avgProtein:sum(perDay.map(a=>a[1]))/7,variety:varietyOf(week),
+  veg:sum(week.flat().flatMap(m=>m.items.filter(([k])=>categories[3].includes(k)).map(([,g])=>g)))/7}
+ const proteinDays=Math.min(30,Math.round(perDay.filter(a=>a[1]>=x.protein*.9).length/7*30))
+ const proj={save30:Math.max(0,Math.round((68-st.avgCost)*30)),proteinDays,
+  variety30:Math.min(98,st.variety+35),avgCost:st.avgCost}
+ return {x,built,st,proj,problems:diagProblems(built,x,st)}
+}
+function diagnosisResult(){
+ const d=diagnosisData()
+ if(!d){toast('按当前忌口排不出计划，放宽一点再测');funnelActive=false;personaCheck();return}
+ diagCur=d;funnelActive=false
+ const {x,built,st,proj,problems}=d,p=built.persona
+ db.personality={id:p.id,answers:[...pAnswers],check:structuredClone(pCheck),at:Date.now(),seed:pSeed,plan:built.week}
+ db.diagnosis={identity:x.id,persona:p.id,problems:problems.map(o=>o.t),proj,at:Date.now()}
+ save();render()
+ const r=personaRarity()
+ const first3=built.week.slice(0,3).map((l,i)=>`<div class="pDay"><div class="line"><b>第${i+1}天</b>
+  <small>${kcal(totals(l))} 千卡 · 约 ¥${totals(l)[4].toFixed(0)}</small></div>
+  <p class="note">${l.map(m=>titleOf(m)).join('　·　')}</p></div>`).join('')
+ const locked=[4,5,6,7,14,30].map(n=>`<div class="lockDay"><b>第${n}天</b><span class="blurBar"></span><span>🔒</span></div>`).join('')
+ show('你的60秒诊断结果',`<div class="diagResult">
+ <section class="diagHero" style="background:linear-gradient(160deg,${p.soft},#fff9e9)">
+  ${pAvatar(p,104)}<small>${x.icon} ${x.name} · 你的吃饭人格是</small>
+  <h1>${p.name}</h1><p class="pSlogan">「${p.slogan}」</p>
+  ${r?`<span class="rarityPill">${r.tier}</span>`:''}
+ </section>
+ <h2 class="diagH">免费告诉你：你的3个问题</h2>
+ ${problems.map((o,i)=>`<section class="problemCard"><span class="probNo">${i+1}</span><div><b>${o.t}</b><p>${o.d}</p></div></section>`).join('')}
+ <h2 class="diagH">照30天计划吃，预计改变</h2>
+ <div class="sampleGrid diagProj">
+  <div><b>¥${proj.save30}</b><small>30天预计省（估算）</small></div>
+  <div><b>${proj.proteinDays} 天</b><small>蛋白达标（预计）</small></div>
+  <div><b>${proj.variety30} 种</b><small>30天食物种类</small></div>
+ </div>
+ <p class="note">口径：外卖三餐约 ¥68/天、计划日均食材约 ¥${st.avgCost.toFixed(0)}，照计划吃估算；不是保证，是算给你看的账。</p>
+ <h2 class="diagH">你的30天计划已经排好了</h2>
+ <p class="note">前3天免费看，后面是你的专属解法——按「${p.name}」口味和${x.name}目标排的，别人拿去也没用。</p>
+ ${first3}
+ <div class="lockedPreview">${locked}
+  <div class="lockOverlay"><b>🔒 第4–30天已生成</b><small>含采购清单 · 深度报告目录：人格×DNA×营养缺口×省钱账本×下周重点</small></div>
+ </div>
+ ${isPaid()?action('打开我的30天计划 →','plan30Sheet()')
+  :action('¥9.9 解锁我的30天计划 →','unlock("30天计划")')}
+ <div class="landLinks">${btn('生成诊断分享图','diagnosisShare()','mini')}
+ ${btn('先免费吃今天这顿','closeSheet()','mini')}
+ ${btn('看样本报告','sampleReport()','mini')}</div>
+ <p class="note center">问题免费告诉你，解法 ¥9.9 一次买断 · 每天约 ¥0.33 · 省一顿外卖就回本</p>
+ </div>`)
+}
+function diagnosisShare(){
+ const d=diagCur||diagnosisData();if(!d)return
+ const p=d.built.persona,r=personaRarity()
+ return skShare('60秒诊断',`我是${r?r.tier.replace(/^\S+\s/,''):''}「${p.name}」，你是哪种？`,
+  [['我的身份',d.x.name,d.x.pain],
+   ['问题1',d.problems[0].t.slice(2,14),'免费诊断，解法已排好'],
+   ['30天预计省','¥'+d.proj.save30,'照计划吃估算'],
+   ['蛋白达标','约'+d.proj.proteinDays+'天','30天预计'],
+   ['懂你指数',knowScore().total+'%','越用越懂你']],
+  '扫码测你的吃饭人格 · 60秒出诊断','食刻-60秒诊断.png')
+}
+// ---- 首屏：只讲一件事 ----
+showLanding=function(){
+ db.onboarded=true;save()
+ const v=todayValue()
+ show('食刻',`<div class="desireHero">
+ <div class="desireFood">${pic('f1','desireFoodImg')}${pic('f12','desireFoodImg')}${pic('f30','desireFoodImg')}</div>
+ <div class="desireMascot">${typeof mascot==='function'?mascot(true):'🥗'}</div>
+ <h1>测出你的吃饭人格<br>30天菜单直接排好</h1>
+ <p class="desireSub">这顿吃什么，3秒有人替你决定。每天纠结、外卖又贵又油、减脂饿到崩、增肌总吃不够——60秒诊断，先免费告诉你问题在哪。</p>
+ <div class="desireSave"><b>¥${Math.max(0,Math.round((68-v.costAll)*30))}</b><span>照计划吃30天<br>预计比外卖省（估算）</span></div>
+ <div class="landChips"><span>✨ 藏一种双面款人格</span><span>🍽️ 180道健康菜</span><span>🚫 不用注册</span></div>
+ </div>
+ ${action('60秒免费诊断 →','funnelStart()')}
+ <div class="landLinks">${btn('免费测我的吃饭人格','funnelStart()','mini')}
+ ${btn('先看看今天吃什么','closeSheet()','mini')}
+ ${btn('看看样本报告','sampleReport()','mini')}
+ ${btn('我有激活码','unlock()','mini')}</div>
+ <p class="note center">完整版 ¥9.9 一次买断30天计划+专属档案，无续费，数据只存本机。</p>`)
+}
+// ---- 付费墙：只讲三件事 ----
+paywallHTML=function(feature){
+ const d=diagCur||(db.diagnosis?{proj:db.diagnosis.proj,x:identityById(db.diagnosis.identity)}:null)
+ const v=todayValue(),k=knowScore(),s=ledgerStats()
+ const save30=d?d.proj.save30:Math.max(0,Math.round((68-v.costAll)*30))
+ return `<section class="lockCard desirePay"><span class="lockBadge">一次买断 · 不是订阅 · 每天约 ¥0.33</span>
+ <h2>¥9.9 解锁你的30天计划</h2>
+ <p class="lockSub">${feature?'「'+feature+'」已经按你生成好了。':''}不是解锁几个按钮，是把已经排好的30天菜单带走，买断你的专属饮食档案。懂你指数 ${k.total}%，已省约 ¥${s.saved.toFixed(0)}，换个 AI 就归零。</p>
+ <p class="lockPrice">${SK_PRICE} <small>一杯奶茶钱 · 省一顿外卖回本</small></p>
+ <div class="payThree">
+  <div><b>① 激活后立刻得到</b><ul>
+   <li>🗓️ 30天专属计划日历（已按你生成，照着吃，含七天专属计划）</li>
+   <li>🛒 第一周采购清单，一键复制照着买</li>
+   <li>📁 深度饮食档案报告 + 个人洞察全开</li>
+   <li>🧊 冰箱不限次 · 🏆 全部挑战证书 · 目标/周计划/体重/周报</li></ul></div>
+  <div><b>② 不买会怎样</b><p>继续每天纠结吃什么，外卖约 ¥68/天。照计划吃30天预计省约 <b>¥${save30}</b>（估算）——9.9 连一天省下的零头都不到。免费版也能继续用，只是30天解法不打开。</p></div>
+  <div><b>③ 为什么现在</b><p>你的诊断和30天计划已经按「${db.personality?personaById(db.personality.id).name:'你'}」生成，打开就能吃。首批200个激活码对应🏅首批体验官徽章，真实对应。</p></div>
+ </div>
+ ${btn('👀 先看样本报告长什么样','sampleReport()','full cta lockCta')}
+ <p class="note" style="color:#d6edcc">问 AI 聊天每次重说忌口、聊完就忘；用食刻档案，口味、账本和30天计划都在，带走你的档案。</p></section>
+ <div class="payMath">🧮 <b>算笔账</b>：一顿外卖约 ¥26，完整版 ¥9.9 摊到30天每天约 ¥0.33。免费先白嫖人格、诊断、快捷选菜、冰箱和盲盒，用爽了再决定。</div>
+ ${db.legacyTrial?'<p class="note top">你之前体验的是原型模拟解锁，正式版需输入激活码；你的档案、计划和记录都保留着，激活后原样恢复。</p>':''}
+ <div class="actBox"><b>输入激活码，打开我的30天计划</b>
+ <p class="note">购买后卖家会发你一个激活码（SK-XXXX-XXXX-XXXX），粘贴到下面即可。还没买？在购买渠道下单后联系卖家发货。</p>
+ <input id="actCode" placeholder="SK-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <div class="actMsg" id="actMsg"></div>
+ ${action('¥9.9 解锁我的30天计划','submitActivation()')}
+ <p class="trustLine">🔒 数据只存本机浏览器，不上传 · 一次买断无续费 · 换设备可重新输入激活码 · 售后/退款通过购买渠道联系卖家 · 营养与价格为估算，非医疗建议</p></div>`
+}
+// ---- 首页减法：一个主行动 + 30天进度 + 省钱大数字 + 人格 ----
+function desireHero(){
+ const i=nextSlot(),m=plan()[i],name=names[i]||'加餐'
+ const p=db.personality?personaById(db.personality.id):null
+ const x=db.identity?identityById(db.identity.id):null
+ const v=todayValue(),s=ledgerStats()
+ const picked=(m.picked||m.custom||m.locked)&&!showPair
+ const main=m.ate?btn('🎁 开今日盲盒，下一顿不用想','dailyFortune()','desireMain')
+  :picked?btn('吃完了 ✓ 记上这一餐',`mark(${i})`,'desireMain')
+  :btn('⚡ 一键安排今天','autoPlanToday()','desireMain')
+ let progress=''
+ if(isPaid()&&db.plan30){
+  const start=db.plan30.start
+  const dayIdx=Math.min(30,Math.max(1,Math.round((dt(0)-new Date(start+'T12:00:00'))/86400000)+1))
+  progress=`<div class="desireProg"><div class="line"><b>🗓️ 30天计划 · 第 ${dayIdx}/30 天</b>${btn('看计划','plan30Sheet()','mini')}</div>${bar(dayIdx,30,'#ffda72')}</div>`
+ }else if(db.diagnosis){
+  progress=`<div class="desireProg"><div class="line"><b>🗓️ 你的30天计划已生成</b><span>🔒</span></div>
+  <p>前3天免费看，后面按「${p?p.name:'你'}」排好了。</p>${btn('¥9.9 打开30天计划 →','unlock("30天计划")','desireProgBtn')}</div>`
+ }else{
+  progress=`<div class="desireProg"><div class="line"><b>🎯 60秒诊断还没做</b><span>免费</span></div>
+  <p>测人格、找3个问题、30天菜单直接排好。</p>${btn('开始60秒诊断 →','funnelStart()','desireProgBtn')}</div>`
+ }
+ return `<section class="hookBar desireHome">
+  <div class="desireHomeTop"><div class="grow">
+   <b>${p?p.name+(x?' · '+x.name:''):'今天也好好吃饭'}</b>
+   <p>${dailyLine()}</p>
+   <small>懂你指数 ${knowScore().total}%${isPaid()?' · '+archiveNo():''}</small></div>
+   ${typeof mascot==='function'?mascot(m.ate):''}${founderBadge()}</div>
+  <div class="desireToday">${btn(mealPic(m),`meal(${i})`,'desireDish')}
+   <div class="grow"><small>${name}${m.ate?' · 已记录':picked?' · 就这么吃':' · 想吃哪一口？'}</small>
+   <h2>${titleOf(m)}</h2>
+   <p>食材约 ${cost(stats(m))} · ${kcal(stats(m))} 千卡 · 蛋白 ${Math.round(stats(m)[1])}g</p>
+   <div class="desireSaveLine">今天预计比外卖省约 <b>¥${v.planned.toFixed(0)}</b>${s.saved>0?' · 累计已省 ¥'+s.saved.toFixed(0):''}</div>
+   </div></div>
+  ${main}
+  <div class="landLinks">${btn('🎲 这顿帮我选','quickPick("reroll")','mini')}
+  ${btn('换个餐次',`courseSelect(${i})`,'mini')}
+  ${btn('饮食问卷','openSurvey()','mini')}</div>
+  ${progress}
+ </section>`
+}
+const _homeDesire=home
+home=function(){
+ if(offset!==0)return _homeDesire()
+ const fold=(title,body)=>`<details class="desireFold"><summary>${title}</summary>${body}</details>`
+ const quick=`<div class="quickGrid">${QUICK.map(([id,icon,name,sub])=>
+  btn(`<span class="qIcon">${icon}</span><b>${name}</b><small>${sub}</small>${db.quickLast===id?'<span class="qLast">上次用</span>':''}`,
+   `quickPick("${id}")`,'quickBtn'+(db.quickLast===id?' last':''))).join('')}</div>`
+ return head(logo,dateBtn())+desireHero()+mealListLite()
+  +fold('⚡ 懒人快捷 · 点一下出结果',quick)
+  +fold('📁 我的档案 · 冰箱 / 盲盒 / 挑战',archiveStrip()+valueBar()+statusLite())
+  +fold('🎯 按生活选场景 · 营养补齐',scenarioStrip()+nutritionCard())
+  +fold('🍽️ 本周餐桌 · 饭搭子 · 饮水',entryRow()
+   +`<div class="card top">${btn(`<div class="row">${I('water',19)}<strong>饮水记录</strong></div><div class="row">${db.water[key()]||0} / ${db.goal} ml ${I('plus',18)}</div>`,'water()','line full')}${bar(db.water[key()]||0,db.goal,'#5da0d2')}</div>`)
+  +`<p class="note center">食材价格和营养值均为估算 · 菜品图为 AI 示意</p>`
+}
+// ---- 分享图升级：钩子文案 + 产品名 + 真实二维码 ----
+skShare=function(title,subtitle,rows,foot,filename){
+ const c=document.createElement('canvas');c.width=1080;c.height=1440
+ const g=c.getContext('2d'),green='#154b39',cream='#fff9e9',gold='#ffda72'
+ const rect=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()}
+ const text=(t,x,y,s,fill=green,weight=700,align='left')=>{
+  g.font=weight+' '+s+'px "PingFang SC","Microsoft YaHei",sans-serif'
+  g.fillStyle=fill;g.textAlign=align;g.fillText(t,x,y)}
+ rect(0,0,1080,1440,0,cream)
+ for(let i=0;i<27;i++)rect(i*40,0,20,1440,0,'#eaba6812')
+ rect(90,56,190,72,36,green);text('食 刻',185,104,38,cream,800,'center')
+ text(title,990,104,36,green,700,'right')
+ const sub=subtitle.length>18?subtitle.slice(0,18):subtitle
+ text(sub,540,228,subtitle.length>14?44:54,green,900,'center')
+ rows.slice(0,5).forEach((r,i)=>{
+  const y=292+i*150
+  rect(90,y,900,126,32,i%2?'#e2f2ee':'#fdeeda')
+  text(r[0],140,y+56,37,green,800)
+  text(String(r[1]),940,y+66,50,green,900,'right')
+  if(r[2])text(r[2],140,y+100,26,'#68785d',600)
+ })
+ rect(90,1066,900,150,32,gold)
+ text(foot,470,1132,36,'#593808',800,'center')
+ text('notatall824.github.io/shike',470,1184,27,'#7a5a12',600,'center')
+ try{const qr=duoQR('https://notatall824.github.io/shike/')
+  rect(806,1078,126,126,18,'#fff');g.drawImage(qr,812,1084,114,114)}catch(e){}
+ text('打开「食刻」· 60秒测你的吃饭人格，30天菜单直接排好',540,1286,30,green,700,'center')
+ text('趣味诊断与估算，不构成医疗或营养诊断',540,1336,24,'#68785d',500,'center')
+ const src=c.toDataURL('image/png')
+ show(title+'分享图',`<img class="duoImg" src="${src}" alt="${title}分享图">
+ <p class="note">只含人格、诊断与吃饭记录，不含体重等身体数据。长按保存，发小红书/朋友圈问问朋友是哪种。</p>
+ <a class="cta top" style="text-decoration:none" href="${src}" download="${filename}">保存图片</a>`)
+ return src
+}
+personaShare=function(){
+ const p=personaById(db.personality?.id),r=personaRarity(),ids=pRecommended()
+ return skShare('饮食人格报告',`我是「${p.name}」，你是哪种？`,
+  [['稀有度',r?r.tier.replace(/^\S+\s/,''):'鲜明款',p.slogan],
+   ['天选饭搭子',personaById(p.mate).name,p.mateWhy],
+   ['为我排的菜',ids[0]!==undefined?dishes[ids[0]][0]:'专属菜单','按我的口味排的'],
+   ['懂你指数',knowScore().total+'%','越用越懂你'],
+   ['30天计划',isPaid()?'已解锁':'已生成待打开','60秒诊断免费看问题']],
+  '扫码测测你是哪种吃饭人格','食刻-饮食人格-'+p.name+'.png')
+}
+// ---- 激活后立刻兑现：庆祝 + 30天直接打开 + 第一周采购一键复制 ----
+function copyFirstWeekShopping(){
+ if(!isPaid()){unlock('30天计划');return}
+ if(!db.plan30&&!generatePlan30())return
+ const p=db.plan30
+ p.days.slice(0,7).forEach((l,i)=>{
+  const old=db.plans[key(i+1)]||[]
+  db.plans[key(i+1)]=l.map((m,j)=>old[j]&&(old[j].ate||old[j].locked)?old[j]
+   :{id:m.id,items:structuredClone(m.items),ate:false,locked:true,picked:true})
+ })
+ save()
+ const oldOffset=offset,oldSpan=span
+ offset=1;span=7
+ const doneCopy=copyCart()
+ offset=oldOffset;span=oldSpan
+ return doneCopy
+}
+let celebGenerating=false
+activationCelebration=function(){
+ const k=knowScore()
+ if(!db.plan30&&!celebGenerating){
+  celebGenerating=true
+  show('🎉 档案已开启',`<div class="celeb">${typeof mascot==='function'?mascot(true):'🥗'}
+  <h1>欢迎成为食刻首批体验官</h1><p>正在把你的30天计划排满，几秒就好…</p></div>`)
+  setTimeout(()=>{generatePlan30();celebGenerating=false;activationCelebration()},60)
+  return
+ }
+ const s=db.plan30?plan30Stats(db.plan30.days):null
+ show('🎉 档案已开启',`<div class="celeb">${typeof mascot==='function'?mascot(true):'🥗'}
+ <h1>30天计划已经排好了</h1>
+ <p>欢迎成为首批体验官 ${founderBadge()}<br>不用再想吃什么，照着吃就行。</p>
+ <div class="sampleGrid"><div><b>${archiveNo()}</b><small>档案编号</small></div>
+ <div><b>${k.total}%</b><small>懂你指数</small></div>
+ <div><b>${s?'¥'+s.avgCost.toFixed(0)+'/天':'30天'}</b><small>${s?'日均食材（估算）':'专属计划'}</small></div></div>
+ <p class="note">第一周采购清单也合并好了，一键复制照着买。</p></div>
+ ${action('🗓️ 直接打开我的30天计划','plan30Sheet()')}
+ ${btn('🛒 一键复制第一周采购清单','copyFirstWeekShopping()','full cta soft')}
+ ${btn('打开深度饮食档案','deepReport()','full cta soft')}
+ ${btn('先回首页看看','closeSheet();go(0)','full cta soft')}`)
 }
 
 render()
