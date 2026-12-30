@@ -456,6 +456,41 @@ img[data-sk]{background:#eef3e6}
 .featureBtn .qIcon{display:block;font-size:25px;margin-bottom:5px}
 .featureBtn b{display:block;color:#154b39;font-size:13.5px;line-height:1.35}
 .featureBtn small{display:block;color:#7a8a7d;font-size:11.5px;line-height:1.45;margin-top:3px}
+/* 萌宠/小物系统：原创 SVG 动物与食物小物，轻动画 */
+.petSvg{display:block;flex:none}
+.petBob{animation:petBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.petJump{animation:petJump .9s ease-in-out infinite;transform-origin:50% 90%}
+.petEyes{transform-origin:50% 52%;animation:petBlink 4.4s infinite}
+@keyframes petBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
+@keyframes petJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px) rotate(-2deg)}70%{transform:translateY(0) rotate(2deg)}}
+@keyframes petBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.petBob,.petJump,.petEyes{animation:none}}
+.petHook{align-items:center;gap:12px;background:linear-gradient(135deg,#fff6df,#e7f3e4)}
+.petStage{position:relative;text-align:center}
+.petStage .petName{font-size:12px;font-weight:800;color:#154b39;background:#fff;border-radius:999px;padding:2px 8px;margin-top:-8px;position:relative;display:inline-block;box-shadow:0 1px 4px #154b3922}
+.petBubble{background:#fff;border-radius:14px;padding:8px 11px;font-size:14px;line-height:1.45;color:#33513f;box-shadow:0 2px 8px #154b3914;position:relative}
+.petBubble:before{content:'';position:absolute;left:-6px;top:18px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.petEnergy{height:8px;background:#e3ead9;border-radius:99px;overflow:hidden;margin:7px 0 4px}
+.petEnergy i{display:block;height:100%;background:linear-gradient(90deg,#7cc98f,#ffda72);border-radius:99px;transition:width .5s}
+.petBtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.petBtns button{border:0;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;background:#154b39;color:#fff9e9;cursor:pointer}
+.petBtns button.soft{background:#fff;color:#154b39;box-shadow:inset 0 0 0 1.5px #b9d3ae}
+.petNew{color:#c94f4f;font-weight:900}
+.dexHead{text-align:center;padding:6px 0 2px}
+.dexGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.dexItem{background:#fffdf4;border:1.5px solid #eee3c4;border-radius:16px;padding:10px 4px 8px;text-align:center;position:relative}
+.dexItem b{display:block;font-size:12.5px;margin-top:3px;color:#33513f}
+.dexItem small{display:block;font-size:10.5px;color:#8a9578;line-height:1.3;margin-top:2px;min-height:27px}
+.dexItem .petSvg{margin:0 auto}
+.dexItem.locked .petSvg{filter:grayscale(1) brightness(.32) opacity(.55)}
+.dexItem.locked b{color:#9aa48c}
+.dexRare{position:absolute;top:6px;right:6px;font-size:10px;font-weight:900;padding:1px 6px;border-radius:99px;background:#e7f3e4;color:#2e7d4f}
+.dexRare.r1{background:#fdf3d7;color:#9a7410}.dexRare.r2{background:#fbe8f0;color:#b03a6b}
+.dexItem .newDot{position:absolute;top:6px;left:6px;background:#c94f4f;color:#fff;font-size:10px;font-weight:900;border-radius:99px;padding:1px 6px}
+.signCard{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fdf3d7,#fbe8f0);border-radius:16px;padding:10px 14px;margin-bottom:12px;text-align:left}
+.signCard b{color:#154b39}.signCard p{margin:2px 0 0;font-size:13px;color:#68785d}
+.achPet{display:flex;justify-content:center}
+.pReport .petSvg,.dexHead .petSvg{margin:0 auto}
 </style></head><body><div id="app"><main><div class="skSkel"><div class="skLogo">🥗 食刻</div><p>这顿吃什么，不用想——正在给你安排…</p><div class="skBar"></div><div class="skBar short"></div></div></main><nav></nav><div id="toast" role="status"></div></div><dialog aria-labelledby="sheetTitle"><div class="sheet"></div></dialog><script>
 const images={};
 /*
@@ -4148,7 +4183,7 @@ const pIcon=(icon,color)=>{
   moon:'<path fill="'+color+'" d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>'}
  return paths[icon]||paths.star
 }
-const pAvatar=(p,size=92)=>`<svg class="pAvatar" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="39" fill="${p.color}"/><ellipse cx="50" cy="72" rx="21" ry="15" fill="#fff9e9" opacity=".92"/><circle cx="39" cy="50" r="3.4" fill="#20302a"/><circle cx="61" cy="50" r="3.4" fill="#20302a"/><path d="M43 60q7 6 14 0" stroke="#20302a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="31" cy="59" r="4.6" fill="#ffb59d" opacity=".75"/><circle cx="69" cy="59" r="4.6" fill="#ffb59d" opacity=".75"/><circle cx="78" cy="22" r="15" fill="#fff" stroke="${p.color}" stroke-width="2.5"/><g transform="translate(66.5,10.5) scale(.96)">${pIcon(p.icon,p.color)}</g></svg>`
+const pAvatar=(p,size=92)=>typeof petPersonaSVG==='function'?petPersonaSVG(p,size):`<svg class="pAvatar" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="39" fill="${p.color}"/><ellipse cx="50" cy="72" rx="21" ry="15" fill="#fff9e9" opacity=".92"/><circle cx="39" cy="50" r="3.4" fill="#20302a"/><circle cx="61" cy="50" r="3.4" fill="#20302a"/><path d="M43 60q7 6 14 0" stroke="#20302a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="31" cy="59" r="4.6" fill="#ffb59d" opacity=".75"/><circle cx="69" cy="59" r="4.6" fill="#ffb59d" opacity=".75"/><circle cx="78" cy="22" r="15" fill="#fff" stroke="${p.color}" stroke-width="2.5"/><g transform="translate(66.5,10.5) scale(.96)">${pIcon(p.icon,p.color)}</g></svg>`
 function personaEntry(){
  const saved=db.personality
  if(saved&&personaById(saved.id)){
@@ -7081,6 +7116,314 @@ activationCelebration=function(){
  ${btn('打开深度饮食档案','deepReport()','full cta soft')}
  ${btn('先回首页看看','closeSheet();go(0)','full cta soft')}`)
 }
+
+// 萌宠/小物系统：人格动物化 + 陪伴成长 + 图鉴收藏 + 情绪小物。
+// 全部原创 SVG（无图片资源），数据只存 db.pet（seen/hearts/fedDate），旧数据兼容。
+function ensurePet(){db.pet=db.pet||{};db.pet.seen=db.pet.seen||[];db.pet.hearts=db.pet.hearts||0;return db.pet}
+ensurePet()
+// ---- 人格动物映射 ----
+const PET_ANIMALS={
+ explorer:{kind:'fox',animal:'小狐狸',name:'探探',color:'#e8913a',line:'新菜在哪，我先闻闻！'},
+ planner:{kind:'hamster',animal:'小仓鼠',name:'阿算',color:'#d9a05b',line:'腮帮子塞满，钱包也满。'},
+ speedy:{kind:'rabbit',animal:'小兔子',name:'闪闪',color:'#e8b4c8',line:'十五分钟，热饭上桌！'},
+ comfort:{kind:'redpanda',animal:'小熊猫',name:'守守',color:'#c96f3f',line:'还是老味道最安心。'},
+ protein:{kind:'tiger',animal:'小老虎',name:'虎虎',color:'#e08a3c',line:'蛋白够吗？先问这一句。'},
+ light:{kind:'deer',animal:'小鹿',name:'鹿鹿',color:'#c99a68',line:'清清爽爽，刚刚好。'},
+ social:{kind:'dog',animal:'小狗',name:'闹闹',color:'#d9b380',line:'饭要一起吃才香！'},
+ healer:{kind:'cat',animal:'小猫',name:'暖暖',color:'#9a8fd0',line:'好好吃饭，就是疗愈。'}}
+const PET_FOODS={
+ onigiri:{name:'饭团小刻',color:'#fffef7'},egg:{name:'鸡蛋君',color:'#fff6df'},
+ carrot:{name:'胡萝卜君',color:'#f08a3c'},bun:{name:'包子君',color:'#fff3e0'},
+ sushi:{name:'寿司君',color:'#fffef7'},milktea:{name:'奶茶杯',color:'#e8c39a'},
+ strawberry:{name:'草莓君',color:'#f2708a'},avocado:{name:'牛油果君',color:'#7cc98f'},
+ dumpling:{name:'饺子君',color:'#fff3e0'},peach:{name:'桃子君',color:'#ffb59d'},
+ goldonigiri:{name:'金饭团',color:'#ffda72'},rainbowsushi:{name:'彩虹寿司',color:'#fffef7'},
+ pandabun:{name:'熊猫包',color:'#fffef7'}}
+// ---- 原创 SVG 绘制（统一圆润风格）----
+function petEars(kind,c){
+ const dk='#20302a'
+ switch(kind){
+  case 'fox':return `<path d="M24 34 L18 8 L42 22Z" fill="${c}"/><path d="M76 34 L82 8 L58 22Z" fill="${c}"/><path d="M26 28 L23 15 L36 22Z" fill="#fff0e0"/><path d="M74 28 L77 15 L64 22Z" fill="#fff0e0"/>`
+  case 'cat':return `<path d="M26 32 L22 12 L44 22Z" fill="${c}"/><path d="M74 32 L78 12 L56 22Z" fill="${c}"/><path d="M28 26 L26 17 L37 22Z" fill="#ffc9d6"/><path d="M72 26 L74 17 L63 22Z" fill="#ffc9d6"/>`
+  case 'rabbit':return `<ellipse cx="34" cy="16" rx="8" ry="17" fill="${c}" transform="rotate(-10 34 16)"/><ellipse cx="66" cy="16" rx="8" ry="17" fill="${c}" transform="rotate(10 66 16)"/><ellipse cx="34" cy="18" rx="4" ry="11" fill="#ffd9e4" transform="rotate(-10 34 18)"/><ellipse cx="66" cy="18" rx="4" ry="11" fill="#ffd9e4" transform="rotate(10 66 18)"/>`
+  case 'dog':return `<ellipse cx="17" cy="48" rx="10" ry="20" fill="#b98a52" transform="rotate(14 17 48)"/><ellipse cx="83" cy="48" rx="10" ry="20" fill="#b98a52" transform="rotate(-14 83 48)"/>`
+  case 'deer':return `<path d="M32 24 Q24 8 14 6 M28 16 Q20 14 16 18 M68 24 Q76 8 86 6 M72 16 Q80 14 84 18" stroke="#a9743f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="36" rx="9" ry="6" fill="${c}" transform="rotate(-30 22 36)"/><ellipse cx="78" cy="36" rx="9" ry="6" fill="${c}" transform="rotate(30 78 36)"/>`
+  case 'redpanda':return `<circle cx="26" cy="28" r="11" fill="${c}"/><circle cx="74" cy="28" r="11" fill="${c}"/><circle cx="26" cy="28" r="6" fill="#fff3e0"/><circle cx="74" cy="28" r="6" fill="#fff3e0"/>`
+  case 'tiger':return `<circle cx="27" cy="27" r="10" fill="${c}"/><circle cx="73" cy="27" r="10" fill="${c}"/><circle cx="27" cy="27" r="5" fill="#ffe3c2"/><circle cx="73" cy="27" r="5" fill="#ffe3c2"/>`
+  default:return `<circle cx="28" cy="29" r="9" fill="${c}"/><circle cx="72" cy="29" r="9" fill="${c}"/><circle cx="28" cy="29" r="4.5" fill="#ffe9d2"/><circle cx="72" cy="29" r="4.5" fill="#ffe9d2"/>`
+ }
+}
+function petFace(kind,mood){
+ const eyes=mood==='happy'||mood==='celebrate'
+  ?'<path d="M32 54q5-7 10 0M58 54q5-7 10 0" stroke="#20302a" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+  :mood==='sleepy'
+  ?'<path d="M32 55q5 3 10 0M58 55q5 3 10 0" stroke="#20302a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  :'<g class="petEyes"><circle cx="37" cy="54" r="3.6" fill="#20302a"/><circle cx="63" cy="54" r="3.6" fill="#20302a"/><circle cx="38.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="64.4" cy="52.6" r="1.2" fill="#fff"/></g>'
+ const mouth=mood==='celebrate'
+  ?'<path d="M43 64q7 8 14 0q-2 8-7 8t-7-8Z" fill="#a34a3a"/>'
+  :mood==='sleepy'?'<ellipse cx="50" cy="67" rx="3.4" ry="4.2" fill="#a34a3a"/>'
+  :'<path d="M44 64q3 4 6 1q3 3 6-1" stroke="#20302a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+ const nose=(kind==='dog'||kind==='fox'||kind==='deer'||kind==='cat')
+  ?'<ellipse cx="50" cy="61" rx="4" ry="3" fill="#20302a"/>':''
+ const extra=kind==='tiger'?'<path d="M38 30v7M50 27v8M62 30v7M20 44h7M73 44h7" stroke="#8a4d16" stroke-width="3.4" stroke-linecap="round"/>'
+  :kind==='cat'?'<path d="M14 60h12M16 68l11-3M86 60H74M84 68l-11-3" stroke="#8a84b8" stroke-width="2" stroke-linecap="round"/>'
+  :kind==='deer'?'<circle cx="30" cy="42" r="2.6" fill="#fff3e0"/><circle cx="70" cy="42" r="2.6" fill="#fff3e0"/><circle cx="50" cy="34" r="2.2" fill="#fff3e0"/>'
+  :kind==='hamster'?'<ellipse cx="24" cy="64" rx="9" ry="7" fill="#ffe9d2"/><ellipse cx="76" cy="64" rx="9" ry="7" fill="#ffe9d2"/>'
+  :kind==='redpanda'?'<ellipse cx="37" cy="52" rx="9" ry="7" fill="#fff3e0"/><ellipse cx="63" cy="52" rx="9" ry="7" fill="#fff3e0"/>':''
+ return extra+eyes+nose+mouth
+  +'<ellipse cx="27" cy="65" rx="6" ry="3.8" fill="#ffb59d" opacity=".8"/><ellipse cx="73" cy="65" rx="6" ry="3.8" fill="#ffb59d" opacity=".8"/>'
+}
+function petAnimalSVG(kind,color,size=92,mood='normal',stage=1){
+ const acc=stage>=2
+  ?'<path d="M38 20 L44 8 L50 17 L56 8 L62 20Z" fill="#ffda72" stroke="#d9a514" stroke-width="1.6"/>'
+  :stage===1?'<path d="M30 84q20 9 40 0l-3 9q-17 6-34 0Z" fill="#c94f4f"/>'
+  :'<path d="M50 22Q44 8 32 8Q34 20 48 20M50 20Q54 6 66 7Q64 19 52 19" fill="#59aa57"/>'
+ const anim=mood==='celebrate'?'petJump':'petBob'
+ return `<svg class="petSvg ${anim}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">`
+  +petEars(kind,color)
+  +`<circle cx="50" cy="56" r="35" fill="${color}"/>`
+  +(kind==='fox'?'<path d="M22 62Q50 96 78 62Q66 88 50 88Q34 88 22 62Z" fill="#fff6ea"/>'
+    :'<ellipse cx="50" cy="74" rx="19" ry="14" fill="#fff9e9" opacity=".95"/>')
+  +petFace(kind,mood)+acc+'</svg>'
+}
+function petFoodSVG(id,size=92,mood='normal'){
+ const eyes=mood==='happy'||mood==='celebrate'
+  ?'<path d="M34 56q5-7 10 0M56 56q5-7 10 0" stroke="#20302a" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+  :'<g class="petEyes"><circle cx="39" cy="56" r="3.4" fill="#20302a"/><circle cx="61" cy="56" r="3.4" fill="#20302a"/></g>'
+ const face=eyes+'<path d="M44 66q6 5 12 0" stroke="#20302a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="29" cy="66" rx="5.6" ry="3.6" fill="#ffb59d" opacity=".85"/><ellipse cx="71" cy="66" rx="5.6" ry="3.6" fill="#ffb59d" opacity=".85"/>'
+ const bodies={
+  onigiri:'<path d="M50 14Q56 14 82 74Q86 86 72 86H28Q14 86 18 74Z" fill="#fffef7" stroke="#e3d9bd" stroke-width="2"/><rect x="38" y="62" width="24" height="24" rx="4" fill="#275946"/><path d="M50 14Q44 2 34 3Q36 13 48 14M50 13Q55 1 65 2Q63 12 52 13" fill="#59aa57"/>',
+  goldonigiri:'<path d="M50 14Q56 14 82 74Q86 86 72 86H28Q14 86 18 74Z" fill="#ffda72" stroke="#d9a514" stroke-width="2"/><rect x="38" y="62" width="24" height="24" rx="4" fill="#154b39"/><path d="M30 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#fff3b0"/>',
+  egg:'<path d="M50 12Q78 34 78 60Q78 88 50 88Q22 88 22 60Q22 34 50 12Z" fill="#fffdf4" stroke="#eee3c4" stroke-width="2"/><circle cx="50" cy="62" r="17" fill="#ffb63e"/>',
+  carrot:'<path d="M34 34Q50 26 66 34Q64 62 50 90Q36 62 34 34Z" fill="#f08a3c"/><path d="M50 30Q42 12 30 10Q36 26 47 29M52 29Q56 10 68 7Q66 24 54 29" fill="#59aa57"/><path d="M42 52h10M48 68h9" stroke="#c96a24" stroke-width="3" stroke-linecap="round"/>',
+  bun:'<path d="M18 66Q14 34 50 32Q86 34 82 66Q80 86 50 86Q20 86 18 66Z" fill="#fff3e0" stroke="#ecd9b8" stroke-width="2"/><path d="M38 36q4-7 12-7t12 7M44 33q6-5 12 0" stroke="#e0c491" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  pandabun:'<circle cx="28" cy="30" r="11" fill="#20302a"/><circle cx="72" cy="30" r="11" fill="#20302a"/><path d="M18 66Q14 34 50 32Q86 34 82 66Q80 86 50 86Q20 86 18 66Z" fill="#fffef7" stroke="#e3d9bd" stroke-width="2"/><ellipse cx="38" cy="54" rx="8" ry="10" fill="#20302a" transform="rotate(-16 38 54)"/><ellipse cx="62" cy="54" rx="8" ry="10" fill="#20302a" transform="rotate(16 62 54)"/>',
+  sushi:'<rect x="20" y="44" width="60" height="40" rx="14" fill="#fffef7" stroke="#e3d9bd" stroke-width="2"/><path d="M18 48Q20 28 50 28Q80 28 82 48Q66 56 50 56Q34 56 18 48Z" fill="#f2708a"/><path d="M34 34q4 8 0 16M50 31v20M66 34q-4 8 0 16" stroke="#ffd9e4" stroke-width="4" fill="none"/>',
+  rainbowsushi:'<rect x="20" y="44" width="60" height="40" rx="14" fill="#fffef7" stroke="#e3d9bd" stroke-width="2"/><path d="M18 48Q20 28 34 27v27Q24 53 18 48Z" fill="#f2708a"/><path d="M34 27h16v29H34Z" fill="#ffda72"/><path d="M50 27h16v27H50Z" fill="#7cc98f"/><path d="M66 27q14 1 16 21-6 5-16 6Z" fill="#8ec9e8"/>',
+  milktea:'<path d="M28 30h44l-5 54q-1 6-8 6H41q-7 0-8-6Z" fill="#f3ddba"/><path d="M28 30h44l-1.4 14H29.4Z" fill="#e8c39a"/><rect x="24" y="22" width="52" height="9" rx="4.5" fill="#154b39"/><path d="M58 22L68 6" stroke="#c94f4f" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="80" r="5" fill="#5b3a24"/><circle cx="54" cy="83" r="5" fill="#5b3a24"/><circle cx="63" cy="76" r="5" fill="#5b3a24"/>',
+  strawberry:'<path d="M50 90Q22 66 24 44Q26 26 50 26Q74 26 76 44Q78 66 50 90Z" fill="#f2708a"/><path d="M50 28Q42 14 30 14Q36 27 47 28M52 27Q58 12 70 12Q66 26 54 28" fill="#59aa57"/><g fill="#ffe3ec"><circle cx="38" cy="48" r="2"/><circle cx="62" cy="48" r="2"/><circle cx="50" cy="74" r="2"/></g>',
+  avocado:'<path d="M50 10Q80 34 80 60Q80 90 50 90Q20 90 20 60Q20 34 50 10Z" fill="#3f7d44"/><path d="M50 20Q71 40 71 60Q71 82 50 82Q29 82 29 60Q29 40 50 20Z" fill="#cfe8a8"/><circle cx="50" cy="68" r="11" fill="#a9743f"/>',
+  dumpling:'<path d="M14 68Q20 38 50 36Q80 38 86 68Q72 86 50 86Q28 86 14 68Z" fill="#fff6e3" stroke="#ecd9b8" stroke-width="2"/><path d="M26 48q6-8 12 0M44 42q6-8 12 0M62 48q6-8 12 0" stroke="#e0c491" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
+  peach:'<path d="M50 30Q66 16 80 32Q92 58 70 80Q58 90 50 88Q42 90 30 80Q8 58 20 32Q34 16 50 30Z" fill="#ffb59d"/><path d="M50 30Q44 56 50 86" stroke="#f28a6d" stroke-width="3" fill="none"/><path d="M52 26Q58 10 74 10Q72 24 55 27" fill="#59aa57"/>'}
+ const body=bodies[id]||bodies.onigiri
+ const faceY=id==='egg'?-8:id==='milktea'?-4:0
+ return `<svg class="petSvg petBob" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${body}<g transform="translate(0 ${faceY})">${face}</g></svg>`
+}
+function petPersonaSVG(p,size=92){
+ const a=PET_ANIMALS[p.id]||PET_ANIMALS.explorer
+ return petAnimalSVG(a.kind,a.color,size,'normal',petStage().stage)
+}
+// ---- 成长与状态 ----
+function petEnergy(){ensurePet();return allLog().length+db.pet.hearts}
+function petStage(){
+ const e=petEnergy()
+ if(e>=20)return {stage:2,name:'大人',energy:e,next:null,from:20}
+ if(e>=5)return {stage:1,name:'少年',energy:e,next:20,from:5}
+ return {stage:0,name:'幼崽',energy:e,next:5,from:0}
+}
+function petCompanion(){
+ const p=db.personality?personaById(db.personality.id):null
+ if(p){const a=PET_ANIMALS[p.id];return {persona:p,kind:a.kind,color:a.color,name:a.name,animal:a.animal,line:a.line}}
+ return {persona:null,kind:'onigiri',color:'#fffef7',name:'小刻',animal:'饭团',line:'测出人格，我就变成你的专属小伙伴。'}
+}
+function petState(hour){
+ const h=hour===undefined?new Date().getHours():hour
+ const meals=allLog().length
+ const chalDone=Object.values(db.challenges||{}).some(c=>c.completedAt===key(0))
+ if(chalDone)return {mood:'celebrate',say:'挑战完成啦！证书和我一起为你撒花，今天超棒！'}
+ if(h>=23||h<5)return {mood:'sleepy',say:'夜深啦，胃和我都想休息。明天再一起好好吃饭。'}
+ if(recordedDay(0)&&eatenTotals(0)[1]>=proteinTarget()*0.9)
+  return {mood:'celebrate',say:'蛋白达标！肌肉和我都吃饱了，今天这顿太值了。'}
+ if(recordedDay(0))return {mood:'happy',say:'记上啦！你吃的每一餐，我都陪着你攒成档案。'}
+ if(meals>0&&streakDays()===0)
+  return {mood:'comfort',say:'好久不见，不用补打卡。今天记一餐，我们就重新开始。'}
+ const lines=['这顿吃什么？我陪你一起决定，不用纠结。','好好吃饭，就是对自己最温柔的事。',
+  '冰箱里有啥？我帮你把存货变成一餐。','省下的每一块钱，都在存钱罐里发光。']
+ const d=new Date(),idx=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%lines.length
+ return {mood:'normal',say:lines[idx]}
+}
+function feedPet(){
+ ensurePet()
+ if(db.pet.fedDate===key(0)){toast('今天已经喂过啦，它摸着肚子说很满足');return}
+ db.pet.fedDate=key(0);db.pet.hearts++;save();render()
+ toast('它开心地蹭了蹭你，能量 +1 ❤️')
+}
+// ---- 图鉴 ----
+function petStats(){
+ const log=allLog()
+ return {meals:log.length,distinct:new Set(log.filter(validDish).map(m=>m.id)).size,
+  streak:streakDays(),proteinDays:proteinHitDays(),saved:ledgerStats().saved,
+  fav:(db.fav||[]).length,feels:logEntries().filter(x=>x.m.feel).length,
+  quick:Object.values(db.quickCounts||{}).reduce((s,n)=>s+n,0),
+  chalJoined:Object.keys(db.challenges||{}).length,
+  chalDone:Object.values(db.challenges||{}).filter(c=>c.completedAt).length,
+  fortune:!!db.fortune,duo:!!db.duoDone}
+}
+const PET_DEX=[
+ ...Object.entries(PET_ANIMALS).map(([pid,a])=>({id:'a_'+pid,persona:pid,kind:a.kind,color:a.color,
+  name:a.name+' · '+a.animal,rarity:1,desc:a.line,
+  cond:'测出「'+personaById(pid).name+'」或完成专属里程碑',
+  check:s=>db.personality?.id===pid||({explorer:s.distinct>=10,planner:s.saved>=100,
+   speedy:s.quick>=5,comfort:s.streak>=7,protein:s.proteinDays>=3,light:s.meals>=7,
+   social:s.duo,healer:s.feels>=5}[pid])})),
+ {id:'onigiri',food:1,name:'饭团小刻',rarity:0,desc:'食刻本刻，陪你吃每一顿。',cond:'打开食刻就相遇',check:()=>true},
+ {id:'egg',food:1,name:'鸡蛋君',rarity:0,desc:'蛋白小能手，圆滚滚。',cond:'蛋白达标 1 天',check:s=>s.proteinDays>=1},
+ {id:'carrot',food:1,name:'胡萝卜君',rarity:0,desc:'蔬菜队代表，脆脆的。',cond:'记录 3 餐',check:s=>s.meals>=3},
+ {id:'peach',food:1,name:'桃子君',rarity:0,desc:'甜甜的坚持奖励。',cond:'连续记录 3 天',check:s=>s.streak>=3},
+ {id:'bun',food:1,name:'包子君',rarity:0,desc:'热乎乎的家常味。',cond:'记录 7 餐',check:s=>s.meals>=7},
+ {id:'sushi',food:1,name:'寿司君',rarity:1,desc:'精致一口，尝鲜必备。',cond:'尝新 5 道菜',check:s=>s.distinct>=5},
+ {id:'milktea',food:1,name:'奶茶杯',rarity:1,desc:'偶尔的快乐，也要记录。',cond:'开一次今日盲盒',check:s=>s.fortune},
+ {id:'strawberry',food:1,name:'草莓君',rarity:1,desc:'被收藏的甜。',cond:'收藏 3 道菜',check:s=>s.fav>=3},
+ {id:'avocado',food:1,name:'牛油果君',rarity:1,desc:'优质脂肪，省钱也营养。',cond:'存钱罐攒到 ¥50',check:s=>s.saved>=50},
+ {id:'dumpling',food:1,name:'饺子君',rarity:1,desc:'挑战路上的热乎补给。',cond:'参加 1 个 7 天挑战',check:s=>s.chalJoined>=1},
+ {id:'goldonigiri',food:1,name:'金饭团',rarity:2,paid:1,desc:'完整版限定，省钱王者的徽章。',cond:'完整版 + 存钱罐攒到 ¥100',check:s=>s.saved>=100},
+ {id:'rainbowsushi',food:1,name:'彩虹寿司',rarity:2,paid:1,desc:'完整版限定，尝鲜家的奖杯。',cond:'完整版 + 尝新 15 道菜',check:s=>s.distinct>=15},
+ {id:'pandabun',food:1,name:'熊猫包',rarity:2,paid:1,desc:'完整版限定，挑战完成者的伙伴。',cond:'完整版 + 完成 1 个挑战',check:s=>s.chalDone>=1}]
+function petUnlocked(item,stats){return item.check(stats||petStats())&&(!item.paid||isPaid())}
+function petDexProgress(){const s=petStats();return {got:PET_DEX.filter(i=>petUnlocked(i,s)).length,total:PET_DEX.length}}
+function petNewItems(){ensurePet();const s=petStats()
+ return PET_DEX.filter(i=>petUnlocked(i,s)&&!db.pet.seen.includes(i.id))}
+function petItemSVG(item,size=64,mood='normal'){
+ return item.food?petFoodSVG(item.id,size,mood):petAnimalSVG(item.kind,item.color,size,mood,1)}
+function petDexSheet(){
+ ensurePet();const s=petStats(),prog=petDexProgress(),fresh=petNewItems().map(i=>i.id)
+ const rare=['普通','稀有','限定']
+ show('🐾 萌宠图鉴',`<div class="dexHead">${petFoodSVG('onigiri',72,'happy')}
+ <h2>已收集 ${prog.got} / ${prog.total}</h2>
+ <p class="note">测人格、记餐、开盲盒、做挑战，小伙伴会一个个来找你。限定款是完整版专属，基础款免费收集。</p>
+ <div class="petEnergy"><i style="width:${Math.round(prog.got/prog.total*100)}%"></i></div></div>
+ <div class="dexGrid">${PET_DEX.map(i=>{const got=petUnlocked(i,s)
+  return `<div class="dexItem${got?'':' locked'}">${fresh.includes(i.id)?'<span class="newDot">NEW</span>':''}
+  <span class="dexRare r${i.rarity}">${rare[i.rarity]}</span>${petItemSVG(i,62,got?'happy':'normal')}
+  <b>${got?i.name:'？？？'}</b><small>${got?i.desc:i.cond}</small></div>`}).join('')}</div>
+ ${isPaid()?'':btn('🔒 解锁限定小伙伴','unlock("萌宠图鉴")','full cta soft top')}`)
+ db.pet.seen=[...new Set([...db.pet.seen,...PET_DEX.filter(i=>petUnlocked(i,s)).map(i=>i.id)])];save()
+}
+// ---- 首页陪伴卡（替换 todayHook，保留身份/省钱/懂你信息）----
+todayHook=function(){
+ ensurePet()
+ const c=petCompanion(),st=petState(),stage=petStage(),s=ledgerStats(),prog=petDexProgress()
+ const fresh=petNewItems().length
+ const pct=stage.next?Math.min(100,Math.round((stage.energy-stage.from)/(stage.next-stage.from)*100)):100
+ const svg=c.persona?petAnimalSVG(c.kind,c.color,92,st.mood,stage.stage):petFoodSVG('onigiri',92,st.mood)
+ return `<section class="hookBar petHook"><div class="petStage">${svg}
+ <span class="petName">${c.name} · ${stage.name}</span></div>
+ <div class="grow"><b>${c.persona?c.persona.name+'，今天也好好吃饭':'今天也好好吃饭'}</b>
+ <div class="petBubble">${st.say}</div>
+ <div class="petEnergy"><i style="width:${pct}%"></i></div>
+ <small>能量 ${stage.energy}${stage.next?' · 再记 '+(stage.next-stage.energy)+' 餐长大':' · 已经长大啦'} · 懂你指数 ${knowScore().total}%${s.saved>0?' · 已省约 ¥'+s.saved.toFixed(0):''}${fresh?' · <span class="petNew">新伙伴 +'+fresh+'！</span>':''}</small>
+ <div class="petBtns">${btn('🍚 喂它一口','feedPet()')}${btn('🐾 萌宠图鉴 '+prog.got+'/'+prog.total,'petDexSheet()','soft')}</div>
+ </div>${founderBadge()}</section>`
+}
+// ---- 我的页图鉴入口 ----
+const _profilePet=profile
+profile=function(){
+ const prog=petDexProgress(),c=petCompanion(),stage=petStage()
+ const card=`<section class="archCard"><div class="line"><h3>🐾 我的萌宠图鉴</h3><small>${prog.got}/${prog.total} 已收集</small></div>
+ <div class="row" style="align-items:center;gap:10px">${c.persona?petAnimalSVG(c.kind,c.color,64,'happy',stage.stage):petFoodSVG('onigiri',64,'happy')}
+ <p class="note grow">${c.name}（${c.animal} · ${stage.name}）陪你吃饭。记餐、挑战、开盲盒都能遇见新小伙伴。</p></div>
+ ${btn('打开图鉴','petDexSheet()','chip')}</section>`
+ const html=_profilePet(),anchor='<div class="top">'
+ return html.includes(anchor)?html.replace(anchor,card+anchor):card+html
+}
+// ---- 成就徽章萌化（保留付费门槛）----
+const ACH_PET={persona:'sushi',goal:'carrot',protein1:'egg',protein7:'egg',protein30:'goldonigiri',
+ taste10:'strawberry',streak7:'peach',duo:'dumpling',body4:'avocado',plates20:'bun'}
+achieveSection=function(){
+ if(!isPaid())return lockedTeaser('成就与周报','蛋白达标天数、餐盘收藏、10 枚成就徽章和每周小结分享图，进步看得见。')
+ const list=achievementList(),done=list.filter(a=>a.done).length
+ return title('我的成就',tag(done+' / '+list.length+' 已解锁'))
+ +`<div class="card"><div class="gAchGrid">${list.map(a=>`<div class="gAch${a.done?' done':''}">
+ <span class="achPet">${petFoodSVG(ACH_PET[a.id]||'onigiri',46,a.done?'happy':'normal')}</span>
+ <b>${a.name}</b><small>${a.progress}</small></div>`).join('')}</div>
+ <p class="note">每枚徽章都是一只小物伙伴：成就只跟自己比，攒着攒着就成了习惯。</p>
+ <div class="row wrap">${btn('生成本周小结分享图','weeklyShare()','chip')}</div></div>`
+}
+// ---- 今日盲盒加饮食签小物 ----
+const PET_SIGNS=[['上上签','今天适合吃点热乎的，胃暖了心就安。','bun'],
+ ['小吉','加一份蔬菜，今天的身体会谢谢你。','carrot'],
+ ['大吉','蛋白拉满的一天，肌肉在偷偷开心。','egg'],
+ ['中吉','试一道没吃过的，新鲜感是最好的调味。','sushi'],
+ ['小确幸','饭后一颗水果，甜甜地收尾。','strawberry'],
+ ['安稳签','家常味最治愈，照着计划吃就行。','onigiri'],
+ ['元气签','吃饱才有力气，碳水不要缺席。','dumpling']]
+const _fortuneSheetPet=fortuneSheet
+fortuneSheet=function(id){
+ _fortuneSheetPet(id)
+ const sheet=document.querySelector('.sheet')
+ if(!sheet||sheet.innerHTML.includes('signCard'))return
+ const d=new Date(),sign=PET_SIGNS[(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%PET_SIGNS.length]
+ const html=`<div class="signCard">${petFoodSVG(sign[2],58,'happy')}<div><b>🧧 今日饮食签 · ${sign[0]}</b><p>${sign[1]}</p></div></div>`
+ sheet.innerHTML=sheet.innerHTML.replace('<div class="fortuneCard">',html+'<div class="fortuneCard">')
+}
+// ---- 分享图带动物形象（重绘 skShare，版式与 desire 版一致）----
+function petDrawCanvas(g,cx,cy,r){
+ const c=petCompanion(),col=c.persona?c.color:'#fffef7'
+ g.save()
+ if(!c.persona){ // 饭团
+  g.beginPath();g.moveTo(cx,cy-r);g.quadraticCurveTo(cx+r,cy+r*.7,cx+r*.72,cy+r*.85)
+  g.lineTo(cx-r*.72,cy+r*.85);g.quadraticCurveTo(cx-r,cy+r*.7,cx,cy-r)
+  g.fillStyle='#fffef7';g.fill();g.strokeStyle='#e3d9bd';g.lineWidth=5;g.stroke()
+  g.fillStyle='#275946';g.beginPath();g.roundRect(cx-r*.34,cy+r*.28,r*.68,r*.57,10);g.fill()
+ }else{
+  g.fillStyle=col
+  const ear=(x,y,rx,ry,rot)=>{g.beginPath();g.ellipse(x,y,rx,ry,rot,0,7);g.fill()}
+  if(c.kind==='rabbit'){ear(cx-r*.42,cy-r*.95,r*.2,r*.55,-.18);ear(cx+r*.42,cy-r*.95,r*.2,r*.55,.18)}
+  else if(c.kind==='dog'){g.fillStyle='#b98a52';ear(cx-r*.92,cy-r*.05,r*.26,r*.55,.25);ear(cx+r*.92,cy-r*.05,r*.26,r*.55,-.25);g.fillStyle=col}
+  else if(c.kind==='fox'||c.kind==='cat'){
+   const tri=s=>{g.beginPath();g.moveTo(cx+s*r*.78,cy-r*.45);g.lineTo(cx+s*r*.92,cy-r*1.15);g.lineTo(cx+s*r*.25,cy-r*.8);g.closePath();g.fill()}
+   tri(-1);tri(1)
+  }else{ear(cx-r*.62,cy-r*.72,r*.3,r*.3,0);ear(cx+r*.62,cy-r*.72,r*.3,r*.3,0)}
+  g.beginPath();g.arc(cx,cy,r,0,7);g.fill()
+  g.beginPath();g.ellipse(cx,cy+r*.48,r*.52,r*.38,0,0,7);g.fillStyle='#fff9e9';g.fill()
+  if(c.kind==='tiger'){g.strokeStyle='#8a4d16';g.lineWidth=7;g.lineCap='round'
+   ;[-.35,0,.35].forEach(o=>{g.beginPath();g.moveTo(cx+o*r,cy-r*.88);g.lineTo(cx+o*r,cy-r*.62);g.stroke()})}
+ }
+ g.strokeStyle='#20302a';g.lineWidth=7;g.lineCap='round'
+ ;[-1,1].forEach(s=>{g.beginPath();g.arc(cx+s*r*.36,cy-r*.05,r*.15,Math.PI*1.08,Math.PI*1.92);g.stroke()})
+ g.beginPath();g.arc(cx,cy+r*.18,r*.2,Math.PI*.15,Math.PI*.85);g.stroke()
+ g.fillStyle='#ffb59d'
+ ;[-1,1].forEach(s=>{g.beginPath();g.ellipse(cx+s*r*.62,cy+r*.24,r*.17,r*.11,0,0,7);g.fill()})
+ g.restore()
+}
+skShare=function(title,subtitle,rows,foot,filename){
+ const c=document.createElement('canvas');c.width=1080;c.height=1440
+ const g=c.getContext('2d'),green='#154b39',cream='#fff9e9',gold='#ffda72'
+ const rect=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()}
+ const text=(t,x,y,s,fill=green,weight=700,align='left')=>{
+  g.font=weight+' '+s+'px "PingFang SC","Microsoft YaHei",sans-serif'
+  g.fillStyle=fill;g.textAlign=align;g.fillText(t,x,y)}
+ rect(0,0,1080,1440,0,cream)
+ for(let i=0;i<27;i++)rect(i*40,0,20,1440,0,'#eaba6812')
+ rect(90,56,190,72,36,green);text('食 刻',185,104,38,cream,800,'center')
+ text(title,990,104,36,green,700,'right')
+ petDrawCanvas(g,540,318,86)
+ const comp=petCompanion()
+ text(comp.name+'陪你一起吃饭',540,452,30,'#68785d',700,'center')
+ const sub=subtitle.length>18?subtitle.slice(0,18):subtitle
+ text(sub,540,522,subtitle.length>14?42:50,green,900,'center')
+ rows.slice(0,4).forEach((r,i)=>{
+  const y=566+i*118
+  rect(90,y,900,100,30,i%2?'#e2f2ee':'#fdeeda')
+  text(r[0],140,y+46,35,green,800)
+  text(String(r[1]),940,y+54,46,green,900,'right')
+  if(r[2])text(r[2],140,y+84,25,'#68785d',600)
+ })
+ rect(90,1066,900,150,32,gold)
+ text(foot,470,1132,36,'#593808',800,'center')
+ text('notatall824.github.io/shike',470,1184,27,'#7a5a12',600,'center')
+ try{const qr=duoQR('https://notatall824.github.io/shike/')
+  rect(806,1078,126,126,18,'#fff');g.drawImage(qr,812,1084,114,114)}catch(e){}
+ text('打开「食刻」· 60秒测你的吃饭人格，30天菜单直接排好',540,1286,30,green,700,'center')
+ text('趣味诊断与估算，不构成医疗或营养诊断',540,1336,24,'#68785d',500,'center')
+ const src=c.toDataURL('image/png')
+ show(title+'分享图',`<img class="duoImg" src="${src}" alt="${title}分享图">
+ <p class="note">只含人格、诊断与吃饭记录，不含体重等身体数据。长按保存，发小红书/朋友圈问问朋友是哪种。</p>
+ <a class="cta top" style="text-decoration:none" href="${src}" download="${filename}">保存图片</a>`)
+ return src
+}
+ensurePet()
 
 render()
 window.addEventListener('hashchange',duoFromLink)
