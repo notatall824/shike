@@ -309,6 +309,55 @@ img[data-sk]{background:#eef3e6}
 .archList{margin:8px 0;padding-left:18px;font-size:14px;line-height:1.9}
 .fortuneCard{text-align:center;padding:6px 0}
 .fortuneCard .qrImg{width:100%;border-radius:18px}
+
+/* 消费者整合层：3秒钩子 / 情境引导 / 样本报告 / 场景 / 庆祝 */
+.landBig{text-align:center;padding:10px 2px 4px}
+.landBig .sprout{width:104px;height:auto;display:block;margin:0 auto}
+.landBig h1{font-size:34px;line-height:1.22;margin:8px 0 10px;color:#154b39;letter-spacing:.5px}
+.landHook{font-size:15.5px;line-height:1.65;color:#42544a;margin:0 0 14px}
+.landHook b{color:#c94f4f}
+.landChips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.landChips span{background:#e6f3e8;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;color:#154b39}
+.landLinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.hookBar{display:flex;gap:12px;align-items:center;background:linear-gradient(140deg,#fff9e9,#eef7e9);border:1.5px solid #dcebd2;border-radius:20px;padding:13px 15px;margin-top:14px}
+.hookBar .sprout{width:58px;height:auto;flex:none}
+.hookBar b{color:#154b39;font-size:15.5px}
+.hookBar p{margin:3px 0;font-size:13.5px;line-height:1.55;color:#42544a}
+.hookBar small{color:#7a8a7d;font-size:12px}
+.scenarioCard{background:#fff;border:1.5px solid #e3ecdd;border-radius:20px;padding:14px 15px;margin-top:14px}
+.scenarioCard .line b{color:#154b39}
+.scenarioCard .line small{color:#84917f}
+.scenarioGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.scenarioGrid button{background:#f7fbf3;border:1.5px solid #e3ecdd;border-radius:16px;padding:13px 8px 11px;display:grid;justify-items:center;gap:2px;text-align:center}
+.scenarioGrid .qIcon{font-size:24px}
+.scenarioGrid b{font-size:14px;color:#1d3a2a}
+.scenarioGrid small{font-size:11.5px;color:#84917f;line-height:1.4}
+.nudgeCard{position:relative;background:linear-gradient(145deg,#fff3d6,#fff9e9);border:1.5px solid #f0dfae;border-radius:20px;padding:15px 16px;margin-top:14px}
+.nudgeCard b{color:#593808;font-size:15.5px}
+.nudgeCard p{margin:6px 0 11px;font-size:13.5px;line-height:1.6;color:#5c4a1e}
+.nudgeBtn{background:#154b39;color:#fff9e9;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px}
+.nudgeClose{position:absolute;top:8px;right:10px;background:none;border:none;font-size:20px;color:#a08c5a;padding:4px 8px}
+.rarityBanner{background:linear-gradient(140deg,#154b39,#1d6b4a);color:#fff9e9;border-radius:20px;padding:15px 16px;margin-top:14px}
+.rarityBanner b{color:#ffda72;font-size:17px}
+.rarityBanner p{margin:6px 0 0;font-size:13.5px;line-height:1.65;color:#e6f3e8}
+.sampleCard{background:#fff;border:1.5px solid #e3ecdd;border-radius:20px;padding:17px 16px;margin-top:12px}
+.sampleCard h2{margin:8px 0 4px;color:#154b39;font-size:21px}
+.sampleGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.sampleGrid>div{background:#f4f9ef;border-radius:15px;padding:12px 6px;text-align:center}
+.sampleGrid b{display:block;color:#154b39;font-size:17px}
+.sampleGrid small{color:#7a8a7d;font-size:11px;line-height:1.4;display:block;margin-top:3px}
+.instantList{margin-top:14px;background:#ffffff14;border:1px solid #ffffff2b;border-radius:16px;padding:13px 15px}
+.instantList>b{color:#ffda72}
+.instantList ul{margin:9px 0 2px;padding:0;list-style:none}
+.instantList li{padding:6px 0;border-top:1px dashed #ffffff26;font-size:13.5px;line-height:1.55}
+.instantList li b{color:#fff}
+.trustLine{font-size:12px;line-height:1.7;color:#6c786e;margin-top:10px}
+.celeb{text-align:center;padding:8px 2px 2px}
+.celeb .sprout{width:110px;height:auto;display:block;margin:0 auto}
+.celeb .sampleGrid b{font-size:15px;word-break:break-all;line-height:1.35}
+.celeb h1{font-size:26px;color:#154b39;margin:8px 0 6px}
+.celeb p{color:#42544a;line-height:1.65}
+.founderBadge{display:inline-block;background:#ffda72;color:#593808;font-weight:900;border-radius:999px;padding:4px 12px;font-size:12.5px;white-space:nowrap}
 </style></head><body><div id="app"><main><div class="skSkel"><div class="skLogo">🥗 食刻</div><p>这顿吃什么，不用想——正在给你安排…</p><div class="skBar"></div><div class="skBar short"></div></div></main><nav></nav><div id="toast" role="status"></div></div><dialog aria-labelledby="sheetTitle"><div class="sheet"></div></dialog><script>
 const images={};
 /*
@@ -6069,6 +6118,377 @@ showLanding=function(){
  </div>
  <p class="note top">数据只存在你的浏览器里。添加到主屏幕后可离线打开，像 App 一样用。</p>`)
 }
+
+// ===== 消费者整合层：3秒钩子 / 情绪峰值付费引导 / 9.9实质回报 =====
+// 为什么主动买：被说中（人格身份）+ 立刻省钱省心（冰箱/快捷）+ 档案已积累舍不得归零
+// + 回报看得见（样本报告/30天计划/存钱罐）。付费只在情绪峰值轻推，可关闭不骚扰。
+function ensureConsumer(){db.nudges=db.nudges||{}}
+const DAILY_LINES=[
+ '今天也不用想，食刻替你决定，你负责好好吃。',
+ '吃多了没关系，下一餐清爽一点就找回来，不用自责。',
+ '断签不惩罚。好好吃饭这件事，重新开始永远来得及。',
+ '减脂饿了不是意志力问题，是蛋白和蔬菜没吃够。',
+ '省下的每一顿外卖钱，都是给自己的小奖励。',
+ '胃暖了，心就安了。今天吃点热乎的。',
+ '不用完美，规律吃三餐就已经赢过大多数人。']
+function dailyLine(){
+ const s=ledgerStats()
+ if(s.meals>0&&s.streak===0)return '好久不见，不用补打卡。今天记一餐，节奏就回来了。'
+ const d=new Date();const idx=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%DAILY_LINES.length
+ return DAILY_LINES[idx]
+}
+// 人格稀有度：按得分差判定纯粹/双面，不编造人群比例
+function personaRarity(){
+ if(!db.personality)return null
+ const scores=personaScores(db.personality.answers||[])
+ const ranked=[...PERSONAS].sort((a,b)=>scores[b.id]-scores[a.id])
+ const diff=scores[ranked[0].id]-scores[ranked[1].id]
+ if(diff<=1)return{tier:'✨ 隐藏双面款',desc:'你同时是「'+ranked[0].name+'」和「'+ranked[1].name+'」，两种吃饭人格在你身上打架又互补，这种组合最难被菜单拿捏。'}
+ if(diff<=3)return{tier:'🌟 鲜明款',desc:'你的「'+ranked[0].name+'」很鲜明，还带一点「'+ranked[1].name+'」的影子，菜单按主线排、副线调味。'}
+ return{tier:'💎 纯粹款',desc:'你的「'+ranked[0].name+'」纯度很高，口味信号特别清晰，菜单越排越准。'}
+}
+// 情境化付费引导：每种每天最多1次、全局每天最多1条、可关闭、不挡流程
+function nudgeHTML(kind,title,body,cta='看看我的档案'){
+ ensureConsumer()
+ if(isPaid()||db.nudges[kind]===key(0)||db.nudgeDay===key(0))return ''
+ return `<section class="nudgeCard" data-nudge="${kind}"><button class="nudgeClose" onclick="dismissNudge('${kind}',this)" aria-label="关闭">×</button>
+ <b>${title}</b><p>${body}</p>${btn(cta+" →",'unlock()','nudgeBtn')}</section>`
+}
+function dismissNudge(kind,el){
+ ensureConsumer();db.nudges[kind]=key(0);db.nudgeDay=key(0);save()
+ const card=el&&el.closest?el.closest('.nudgeCard'):null
+ if(card)card.remove();else render()
+}
+function markNudgeShown(kind){ensureConsumer();if(!isPaid()){db.nudgeDay=key(0);save()}}
+// ---- 样本深度报告（脱敏示例，先看到买到什么）----
+function sampleReport(){
+ show('📁 样本报告 · 先看看买到什么',`<div class="sampleCard"><span class="lockBadge">脱敏示例 · 不是你的数据</span>
+ <h2>蛋白冲锋手 · 增肌中</h2><p class="note">懂你指数 72% · 口味DNA：蛋白党 88 / 快手党 76 / 省钱党 61</p>
+ <div class="sampleGrid"><div><b>¥386</b><small>累计比外卖省（估算）</small></div>
+ <div><b>21 天</b><small>连续记录</small></div><div><b>43 种</b><small>一周食物种类</small></div></div>
+ <p class="pWhy"><b>个人洞察：</b>你午餐蛋白吃够 40g 的日子，下午记「没饱」的次数明显更少。</p>
+ <p class="pWhy"><b>营养缺口：</b>钙和水果常差一点，已在计划里用酸奶杯和猕猴桃补上。</p>
+ <p class="pWhy"><b>下周重点：</b>训练日加碳水、守住蛋白 126g、挑战「不点外卖」冲到 7/7。</p>
+ <p class="pWhy"><b>30天计划：</b>菜单已按目标排满 30 天，日均食材约 ¥29，采购清单自动合并。</p></div>
+ <p class="note">你的报告会用你自己的人格、记录、感受和账本生成，每记一餐都更懂你。</p>
+ ${isPaid()?action('打开我的深度档案','deepReport()'):action('¥9.9 生成我的专属档案','unlock()')}
+ ${btn('先免费测人格，攒我的档案','closeSheet();personaStart()','full cta soft')}`)
+}
+// ---- 30天专属计划（付费实质回报：真生成、按目标排）----
+function plan30Stats(days){
+ const list=days.flat().filter(m=>m&&m.items)
+ const perDay=days.map(l=>totals(l))
+ return {avgCost:sum(perDay.map(a=>a[4]))/days.length,
+  avgKcal:sum(perDay.map(a=>a[0]))/days.length,
+  avgProtein:sum(perDay.map(a=>a[1]))/days.length,
+  variety:varietyOf(days),meals:list.length}
+}
+function generatePlan30(){
+ if(!requirePaid('30天专属计划'))return null
+ const days=[];let recent=[]
+ for(let n=1;n<=30;n++){
+  const gen=generate(n,prefsForDay(n),seed+n*17,recent)
+  if(!gen){toast('按当前忌口排不齐30天，放宽忌口再试');return null}
+  days.push(gen.map(m=>({id:m.id,items:m.items})))
+  recent=gen.map(m=>m.id)
+ }
+ db.plan30={start:key(1),createdAt:Date.now(),days}
+ save();return db.plan30
+}
+function plan30Sheet(){
+ if(!isPaid()){unlock('30天专属计划');return}
+ if(!db.plan30){
+  show('🗓️ 正在生成你的30天计划','<div class="celeb"><h1>排菜单中…</h1><p>按你的目标、忌口和训练日排满30天，几秒就好。</p></div>')
+  setTimeout(()=>{if(generatePlan30())plan30Sheet()},60);return
+ }
+ const p=db.plan30
+ const s=plan30Stats(p.days)
+ const rows=p.days.map((l,i)=>{
+  const a=totals(l)
+  return `<div class="pDay"><div class="line"><b>第${i+1}天 · ${datelabel(i+1)}</b><small>${kcal(a)} 千卡 · 蛋白 ${Math.round(a[1])}g · 约 ¥${a[4].toFixed(0)}</small></div>
+  <p class="note">${l.map(m=>dishes[m.id][0]).join('　·　')}</p></div>`}).join('')
+ show('🗓️ 你的30天专属计划',`<div class="sampleCard"><h2>30天都排好了，照着吃就行</h2>
+ <div class="sampleGrid"><div><b>¥${s.avgCost.toFixed(0)}/天</b><small>日均食材（估算）</small></div>
+ <div><b>${Math.round(s.avgKcal)} 千卡</b><small>日均热量</small></div>
+ <div><b>${Math.round(s.avgProtein)}g</b><small>日均蛋白</small></div></div>
+ <p class="note">30 天共 ${s.meals} 餐、${s.variety} 种食材，按你的目标、忌口和训练日排。先把前7天应用到周计划，采购清单自动合并。</p></div>
+ ${action('把前7天应用到周计划','applyPlan30Week()')}
+ ${btn('重新生成一版30天','generatePlan30();plan30Sheet()','full cta soft')}
+ <div class="top">${rows}</div>`)
+}
+function applyPlan30Week(){
+ const p=db.plan30||generatePlan30();if(!p)return
+ p.days.slice(0,7).forEach((l,i)=>{
+  const old=db.plans[key(i+1)]||[]
+  db.plans[key(i+1)]=l.map((m,j)=>old[j]&&(old[j].ate||old[j].locked)?old[j]
+   :{id:m.id,items:structuredClone(m.items),ate:false,locked:true,picked:true})
+ })
+ save();offset=0;go(1);toast('前7天已应用到周计划，照着吃就行')
+}
+// ---- 场景入口（真生成餐单预览，免费看、付费应用）----
+const SCENARIOS=[
+ {id:'student',icon:'🎓',name:'学生党500元吃一月',sub:'日均约¥17，吃饱不将就',
+  prefs:{budget:17,energy:1850,pct:[25,50,25],snack:true,minutes:20},
+  why:'预算压到日均约17元，靠鸡蛋豆腐鸡腿和应季蔬菜把蛋白撑住。'},
+ {id:'bento',icon:'🍱',name:'上班族带饭一周',sub:'晚餐多做一份，明天带走',
+  prefs:{budget:32,energy:2000,pct:[28,45,27],snack:false,minutes:30},
+  why:'午餐优先便当/盖饭类，晚餐顺手多做一份，第二天不用想不用排队。'},
+ {id:'fatloss',icon:'🔥',name:'减脂不挨饿',sub:'低卡高蛋白，吃饱慢慢瘦',
+  prefs:{budget:35,energy:1650,pct:[32,43,25],snack:true,minutes:25},
+  why:'热量留缺口、蛋白顶上去、蔬菜拉满，饿不着才坚持得下去。'},
+ {id:'muscle',icon:'💪',name:'增肌吃够蛋白',sub:'热量蛋白双拉满',
+  prefs:{budget:48,energy:2600,pct:[32,43,25],snack:true,minutes:30},
+  why:'总热量和蛋白一起钉死，训练不白练，加餐补齐缺口。'}]
+let scenarioCur=null
+function scenarioWeek(sc){
+ const p={...structuredClone(db.prefs),...sc.prefs,skip:[...db.prefs.skip]}
+ let best=null
+ for(let s=0;s<5;s++){
+  const days=[];let recent=[],ok=true
+  for(let n=1;n<=7;n++){
+   const gen=generate(n,p,seed+s*131+n*7,recent)
+   if(!gen){ok=false;break}
+   const day=gen.map(m=>({id:m.id,items:m.items}))
+   if(sc.id==='bento'){
+    const pool=dishes.map((d,id)=>id).filter(id=>dishes[id][1]===1&&BENTO_RE.test(dishes[id][0])&&fits(id,p))
+    if(pool.length){const id=pool[(s+n)%pool.length]
+     const f=Math.max(.65,Math.min(1.55,650/(calc(raw(id))[0]||650)))
+     day[1]={id,items:make(id,f).items}}
+   }
+   days.push(day);recent=gen.map(m=>m.id)
+  }
+  if(!ok)continue
+  const st=plan30Stats(days)
+  const score=sc.id==='student'?-st.avgCost:sc.id==='muscle'?st.avgProtein:st.variety
+  if(!best||score>best.score)best={days,stats:st,score}
+ }
+ return best
+}
+function scenarioSheet(id){
+ const sc=SCENARIOS.find(x=>x.id===id);if(!sc)return
+ const built=scenarioWeek(sc)
+ if(!built){toast('按你的忌口暂时排不出这个场景，放宽忌口试试');return}
+ scenarioCur={sc,...built}
+ const s=built.stats
+ const rows=built.days.slice(0,3).map((l,i)=>`<div class="pDay"><div class="line"><b>${datelabel(i+1)}</b>
+ <small>${kcal(totals(l))} 千卡 · 约 ¥${totals(l)[4].toFixed(0)}</small></div>
+ <p class="note">${l.map(m=>dishes[m.id][0]).join('　·　')}</p></div>`).join('')
+ show(sc.icon+' '+sc.name,`<div class="sampleCard"><h2>先看效果，再决定</h2>
+ <div class="sampleGrid"><div><b>¥${s.avgCost.toFixed(0)}/天</b><small>日均食材（估算）</small></div>
+ <div><b>${Math.round(s.avgKcal)} 千卡</b><small>日均热量</small></div>
+ <div><b>${Math.round(s.avgProtein)}g</b><small>日均蛋白</small></div></div>
+ <p class="note">${sc.why}已按你的忌口筛过，预览前3天，完整7天应用后在周计划里。</p></div>
+ ${rows}
+ ${isPaid()?action('应用这7天到周计划','applyScenario()')
+  :action('¥9.9 应用这7天 + 生成30天计划','unlock()')}
+ ${btn('换个场景看看','scenarioList()','full cta soft')}`)
+}
+function scenarioList(){
+ show('🎯 按你的生活选场景',`<p class="note">不用填表，点一个就生成对应餐单预览，数字摆在明面上。</p>
+ <div class="scenarioGrid">${SCENARIOS.map(sc=>btn(
+  `<span class="qIcon">${sc.icon}</span><b>${sc.name}</b><small>${sc.sub}</small>`,
+  `scenarioSheet("${sc.id}")`,'quickBtn')).join('')}</div>`)
+}
+function applyScenario(){
+ if(!scenarioCur)return
+ if(!requirePaid('场景计划'))return
+ scenarioCur.days.forEach((l,i)=>{
+  const old=db.plans[key(i+1)]||[]
+  db.plans[key(i+1)]=l.map((m,j)=>old[j]&&(old[j].ate||old[j].locked)?old[j]
+   :{id:m.id,items:structuredClone(m.items),ate:false,locked:true,picked:true})
+ })
+ save();offset=0;go(1);toast('场景计划已应用到周计划')
+}
+function scenarioStrip(){
+ return `<section class="scenarioCard"><div class="line"><b>🎯 你是哪种生活？</b><small>点一下生成餐单</small></div>
+ <div class="scenarioGrid">${SCENARIOS.map(sc=>btn(
+  `<span class="qIcon">${sc.icon}</span><b>${sc.name}</b><small>${sc.sub}</small>`,
+  `scenarioSheet("${sc.id}")`,'quickBtn')).join('')}</div></section>`
+}
+// ---- 档案编号 + 首批体验官（首批200个激活码真实对应）----
+const archiveNo=()=>db.license?'SK-'+String(db.license.at||'').slice(0,10).replaceAll('-','')+'-'+db.license.tail:''
+const isFounder=()=>isPaid()&&(db.license.founder!==false)
+function founderBadge(){return isFounder()?'<span class="founderBadge">🏅 首批体验官</span>':''}
+// ---- 激活成功仪式感 ----
+submitActivation=async function(){
+ const input=document.querySelector('#actCode'),msg=document.querySelector('#actMsg')
+ if(!input)return
+ if(msg){msg.textContent='验证中…';msg.className='actMsg'}
+ const r=await activateCode(input.value)
+ if(!r.ok){if(msg){msg.textContent=r.msg;msg.className='actMsg err'}return}
+ if(SK_HASHES.size<=200)db.license.founder=true
+ save();render();activationCelebration()
+}
+function activationCelebration(){
+ const k=knowScore()
+ show('🎉 档案已开启',`<div class="celeb">${typeof mascot==='function'?mascot(true):'🥗'}
+ <h1>欢迎成为食刻首批体验官</h1>
+ <p>你的专属饮食档案正式开启 ${founderBadge()}</p>
+ <div class="sampleGrid"><div><b>${archiveNo()}</b><small>档案编号</small></div>
+ <div><b>${k.total}%</b><small>当前懂你指数</small></div>
+ <div><b>30天</b><small>专属计划待生成</small></div></div>
+ <p class="note">从现在起，每记一餐档案就更懂你一点。先把30天计划生成出来，照着吃就行。</p></div>
+ ${action('🗓️ 立刻生成我的30天计划','plan30Sheet()')}
+ ${btn('打开深度饮食档案','deepReport()','full cta soft')}
+ ${btn('先回首页看看','closeSheet();go(0)','full cta soft')}`)
+}
+// ---- 落地页重做：3秒钩子，单一焦点，一个主按钮 ----
+showLanding=function(){
+ db.onboarded=true;save()
+ const v=todayValue()
+ show('食刻',`<div class="landBig">${typeof mascot==='function'?mascot(true):'<div class="landLogo">🥗</div>'}
+ <h1>这顿吃什么<br>3秒有人替你决定</h1>
+ <p class="landHook">先测你是哪种<b>吃饭人格</b>——8种人格里，还藏着一种双面款。<br>测完菜单按你的口味、预算、忌口直接排好。</p>
+ <div class="landChips"><span>💰 今天预计省约 ¥${v.planned.toFixed(0)}</span><span>🍽️ 100道大众菜</span><span>🚫 不用注册</span></div>
+ </div>
+ ${action('免费测我的吃饭人格 →','closeSheet();personaStart()')}
+ <div class="landLinks">${btn('先看看今天吃什么','closeSheet()','mini')}
+ ${btn('看看样本报告','sampleReport()','mini')}
+ ${btn('我有激活码','unlock()','mini')}</div>
+ <p class="note center">免费就能测人格、选菜、用冰箱配餐。完整版 ¥9.9 一次买断专属饮食档案，无续费，数据只存本机。</p>`)
+}
+// ---- 付费墙重做：回报清单在前，样本可看，信任就近 ----
+paywallHTML=function(feature){
+ const v=todayValue(),k=knowScore(),s=ledgerStats()
+ const monthSave=Math.round(v.planned*20)
+ return `<section class="lockCard"><span class="lockBadge">一次买断 · 不是订阅 · 每天约 ¥0.33</span>
+ <h2>¥9.9 买断你的专属饮食档案</h2>
+ <p class="lockSub">不是解锁几个按钮。是把「越用越懂你的档案 + 30天陪你吃对、省钱的计划」带走。你的懂你指数已到 ${k.total}%，已省约 ¥${s.saved.toFixed(0)}——这些积累，换个 AI 就归零。</p>
+ <p class="lockPrice">${SK_PRICE} <small>一杯奶茶钱 · 无需续费 · 激活码解锁</small></p>
+ <div class="instantList"><b>激活后立刻得到：</b>
+ <ul><li>🗓️ <b>30天专属计划日历</b>——按你的目标/忌口/训练日真生成，照着吃</li>
+ <li>📁 <b>深度饮食档案报告</b>——人格×DNA×缺口×账本×下周重点</li>
+ <li>🔍 <b>个人饮食洞察全开</b>——哪种餐让你不饿、不犯困</li>
+ <li>🧊 <b>冰箱配餐不限次</b> + 配一整天，剩菜不浪费</li>
+ <li>🏆 <b>全部7天挑战 + 证书</b>，🏅 首批体验官徽章（首批200个激活码）</li>
+ <li>🎯 目标模式/周计划/采购清单/体重趋势/周报，全部开启</li></ul></div>
+ ${btn('👀 先看样本报告长什么样','sampleReport()','full cta lockCta')}</section>
+ ${vsTableHTML()}
+ <div class="payMath">🧮 <b>算笔账</b>：一顿外卖约 ¥26，完整版 ¥9.9 比一顿外卖还便宜，摊到30天每天约 ¥0.33。照今天餐单吃，预计比外卖省约 <b>¥${v.planned.toFixed(0)}/天</b>，按每月照吃20天估算约省 <b>¥${monthSave}</b>——省一天就回本。免费版先白嫖：人格报告、快捷选菜、冰箱配餐、盲盒、挑战、场景预览，用爽了再决定。</div>
+ <div class="freeVs"><div><h3>免费已经能用</h3><ul>${FREE_FEATURES.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ <div><h3>完整版多得到</h3><ul>${PAID_FEATURES.map(([t])=>`<li>${t}</li>`).join('')}</ul></div></div>
+ ${db.legacyTrial?'<p class="note top">你之前体验的是原型模拟解锁，正式版需输入激活码；你的档案、计划和记录都保留着，激活后原样恢复。</p>':''}
+ <div class="actBox"><b>输入激活码，带走你的档案</b>
+ <p class="note">购买后卖家会发你一个激活码（SK-XXXX-XXXX-XXXX），粘贴到下面即可。还没买？在购买渠道下单后联系卖家发货。</p>
+ <input id="actCode" placeholder="SK-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <div class="actMsg" id="actMsg"></div>
+ ${action('激活我的饮食档案','submitActivation()')}
+ <p class="trustLine">🔒 数据只存本机浏览器，不上传 · 一次买断无续费 · 换设备可重新输入激活码 · 售后/退款通过购买渠道联系卖家 · 营养与价格为估算，非医疗建议</p></div>`
+}
+// ---- 首页：今日钩子 + 场景入口 + 情境引导（做减法：一条线串起来）----
+function todayHook(){
+ const p=db.personality?personaById(db.personality.id):null
+ const s=ledgerStats()
+ return `<section class="hookBar"><span class="hookMascot">${typeof mascot==='function'?mascot(false):'🥗'}</span>
+ <div class="grow"><b>${p?p.name+'，今天也好好吃饭':'今天也好好吃饭'}</b>
+ <p>${dailyLine()}</p>
+ <small>${s.saved>0?'存钱罐已省约 ¥'+s.saved.toFixed(0)+' · ':''}懂你指数 ${knowScore().total}%${isPaid()?' · '+archiveNo():''}</small></div>
+ ${founderBadge()}</section>`
+}
+function homeNudge(){
+ if(isPaid())return ''
+ const s=ledgerStats(),feels=feelEntries().length
+ const active=CHALLENGES.map(c=>({c,p:challengeProgress(c.id)})).find(x=>x.p.joined&&!x.p.completed&&x.p.done>=2)
+ if(s.saved>=30)return nudgeHTML('ledger','🐷 你的档案已经有雏形了',
+  '存钱罐已攒约 ¥'+s.saved.toFixed(0)+'，口味和记录也在长。补全它，30天计划和深度报告一起带走，积累不再归零。','补全我的档案')
+ if(feels>=3&&feels<5)return nudgeHTML('insight','🔍 你的饮食洞察就差一点了',
+  '再记 '+(5-feels)+' 次吃后感受，食刻就能告诉你哪种餐让你下午不饿。完整版洞察全部开启。','开启全部洞察')
+ if(active)return nudgeHTML('challenge','🏆 挑战「'+active.c.name+'」已完成 '+active.p.done+'/7',
+  '势头正好。完整版可以全部挑战一起跑，还有30天计划陪你把节奏钉住。','全部挑战一起跑')
+ if(db.personality)return nudgeHTML('persona','🎭 你的人格报告已经生成',
+  '「'+personaById(db.personality.id).name+'」的专属菜单和档案都在这里，补全档案就能应用到周计划、生成30天计划。','补全我的档案')
+ return ''
+}
+const _homeConsumer=home
+home=function(){
+ let html=_homeConsumer()
+ if(offset!==0)return html
+ html=html.replace('记一餐，开启连续记录','断了也没关系，记一餐就重新开始')
+ const anchor='<section class="archCard">'
+ const insert=todayHook()+scenarioStrip()+homeNudge()
+ html=html.includes(anchor)?html.replace(anchor,insert+anchor)
+  :html.replace('<section class="valueBar">',insert+'<section class="valueBar">')
+ const shown=html.match(/data-nudge="(\w+)"/)
+ if(shown)markNudgeShown(shown[1])
+ return html
+}
+// ---- 人格结果页：被说中时出现稀有度 + 情境引导 ----
+const _personaResultConsumer=personaResult
+personaResult=function(seedBase=pSeed,storedWeek=null){
+ ensureConsumer()
+ const dayBefore=db.nudgeDay
+ _personaResultConsumer(seedBase,storedWeek)
+ // 结果页 render 首页会先占当日引导名额；被说中时刻优先，释放名额给人格引导
+ if(db.nudgeDay!==dayBefore&&db.nudges.persona!==key(0))delete db.nudgeDay
+ const sheet=document.querySelector('.sheet')
+ if(!sheet||!sheet.innerHTML||!db.personality)return
+ const r=personaRarity()
+ if(r&&!sheet.innerHTML.includes('rarityBanner')){
+  const banner=`<section class="rarityBanner"><b>${r.tier}</b><p>${r.desc}</p></section>`
+  sheet.innerHTML=sheet.innerHTML.includes('<section class="card">')
+   ?sheet.innerHTML.replace('<section class="card">',banner+'<section class="card">')
+   :sheet.innerHTML+banner
+ }
+ const nudge=nudgeHTML('persona','🎭 被说中了？你的档案已经有雏形了',
+  '人格、口味和专属菜单都在这里。¥9.9 补全档案：七天计划应用到周计划、30天计划日历、深度报告，一次买断。','补全我的档案')
+ if(nudge&&!sheet.innerHTML.includes('data-nudge="persona"')){
+  sheet.innerHTML+=nudge;markNudgeShown('persona')
+ }
+}
+// ---- 冰箱配餐成功时：省钱情绪峰值轻推 ----
+const _fridgeGenerateConsumer=fridgeGenerate
+fridgeGenerate=function(){
+ _fridgeGenerateConsumer()
+ const sheet=document.querySelector('.sheet')
+ if(!sheet||isPaid())return
+ if(sheet.innerHTML.includes('不用买菜')||sheet.innerHTML.includes('冰箱凑一餐')){
+  const nudge=nudgeHTML('fridge','🧊 这餐不用买菜，省下的都是赚的',
+   '完整版冰箱配餐不限次，还能按存货配一整天。剩菜不浪费，钱包不流血。','冰箱不限次配餐')
+  if(nudge&&!sheet.innerHTML.includes('data-nudge="fridge"')){
+   sheet.innerHTML+=nudge;markNudgeShown('fridge')
+  }
+ }
+}
+// ---- 洞察差一条 / 挑战进行中 ----
+const _insightHTMLConsumer=insightHTML
+insightHTML=function(){
+ const html=_insightHTMLConsumer()
+ const feels=feelEntries().length
+ if(feels>=3&&feels<5)return html+nudgeHTML('insight','🔍 洞察就差 '+(5-feels)+' 次记录',
+  '记满5次吃后感受，专属洞察就会出现。完整版全部洞察开启，不用一条条等。','开启全部洞察')
+ return html
+}
+const _challengeSheetConsumer=challengeSheet
+challengeSheet=function(){
+ _challengeSheetConsumer()
+ const sheet=document.querySelector('.sheet')
+ if(!sheet||isPaid())return
+ const active=CHALLENGES.map(c=>({c,p:challengeProgress(c.id)})).find(x=>x.p.joined&&!x.p.completed&&x.p.done>=2)
+ if(active){
+  const nudge=nudgeHTML('challenge','🏆 已经 '+active.p.done+'/7 了，势头别停',
+   '完整版全部挑战一起跑，证书和30天计划一起陪你把节奏钉住。','全部挑战一起跑')
+  if(nudge&&!sheet.innerHTML.includes('data-nudge="challenge"')){
+   sheet.innerHTML+=nudge;markNudgeShown('challenge')
+  }
+ }
+}
+// ---- 我的页：档案编号/徽章/30天计划入口 ----
+const _profileConsumer=profile
+profile=function(){
+ const html=_profileConsumer()
+ const card=isPaid()
+  ?`<section class="archCard"><div class="line"><h3>🗓️ 30天专属计划</h3>${founderBadge()}</div>
+   <p class="note">档案编号 ${archiveNo()} · ${db.plan30?'30天已生成，照着吃就行':'还没生成，点下面立刻排满30天'}。</p>
+   ${btn(db.plan30?'查看30天计划':'立刻生成30天计划','plan30Sheet()','chip')}
+   ${btn('样本报告','sampleReport()','chip')}</section>`
+  :`<section class="archCard"><div class="line"><h3>📁 你的档案正在攒</h3><small>懂你 ${knowScore().total}%</small></div>
+   <p class="note">先看看完整版长什么样，再决定要不要花这9.9。</p>
+   ${btn('👀 看样本报告','sampleReport()','chip')}
+   ${btn('🎯 场景餐单预览','scenarioList()','chip')}</section>`
+ const anchor='<div class="top">'
+ return html.includes(anchor)?html.replace(anchor,card+anchor):card+html
+}
+ensureConsumer()
 
 render()
 window.addEventListener('hashchange',duoFromLink)
