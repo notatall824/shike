@@ -435,6 +435,27 @@ img[data-sk]{background:#eef3e6}
 .desireFold summary::-webkit-details-marker{display:none}
 .desireFold summary::after{content:'展开 ▾';float:right;color:#84917f;font-size:12.5px}
 .desireFold[open ] summary::after{content:'收起 ▴'}
+/* 功能展示型主页：诊断横幅 + 功能卖点区 + 分区标题 */
+.landFeatures{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:2px 0 14px}
+.landFeatures span{background:#f4f9ef;border:1.5px solid #e3ecdd;border-radius:14px;padding:9px 4px}
+.landFeatures b{display:block;font-size:12.5px;color:#154b39;line-height:1.35}
+.landFeatures small{display:block;font-size:11px;color:#7a8a7d;margin-top:2px;line-height:1.35}
+.diagBanner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#154b39,#1f6b4c);color:#fff9e9;border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 10px 24px #154b3926}
+.diagBanner small{color:#ffda72;font-weight:900;letter-spacing:.5px}
+.diagBanner b{display:block;font-size:19px;line-height:1.35;margin-top:2px}
+.diagBanner p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#e6f3e8}
+.diagBannerBtn{flex:none;background:#ffda72;color:#593808;border:none;border-radius:999px;padding:12px 15px;font-weight:900;font-size:14px;box-shadow:0 6px 16px #0003}
+.showHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.showHead h2{font-size:20px;color:#154b39;margin:0;line-height:1.3}
+.showHead p{margin:4px 0 0;color:#68785d;font-size:13px;line-height:1.55}
+.showHead>span{flex:none;background:#fff0c2;color:#7a5a12;font-weight:900;font-size:12px;border-radius:999px;padding:6px 10px}
+.sectionHead{margin:22px 2px 10px}
+.featureCard{background:#fff;border:1.5px solid #e3ecdd;border-radius:22px;padding:16px;margin-top:12px}
+.featureGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.featureBtn{background:#f7faf2;border:1.5px solid #e7efe0;border-radius:17px;padding:13px 7px;text-align:center}
+.featureBtn .qIcon{display:block;font-size:25px;margin-bottom:5px}
+.featureBtn b{display:block;color:#154b39;font-size:13.5px;line-height:1.35}
+.featureBtn small{display:block;color:#7a8a7d;font-size:11.5px;line-height:1.45;margin-top:3px}
 </style></head><body><div id="app"><main><div class="skSkel"><div class="skLogo">🥗 食刻</div><p>这顿吃什么，不用想——正在给你安排…</p><div class="skBar"></div><div class="skBar short"></div></div></main><nav></nav><div id="toast" role="status"></div></div><dialog aria-labelledby="sheetTitle"><div class="sheet"></div></dialog><script>
 const images={};
 /*
@@ -6153,9 +6174,9 @@ function archiveStrip(){
  <div class="grow"><h3>你的饮食档案在长大</h3>
  <p class="note">口味DNA第一：${dna.label} ${dna.value} · 存钱罐已省约 ¥${s.saved.toFixed(0)}，离「${s.goal.name}」还差 ¥${Math.max(0,s.goal.amount-s.saved).toFixed(0)}。AI 每次重新认识你，这里越用越懂你。</p></div></div>
  <div class="archBtns">
- ${btn('<span class="qIcon">🧊</span><b>冰箱配餐</b><small>家里有啥吃啥</small>','fridgeSheet()')}
- ${btn('<span class="qIcon">🎁</span><b>今日盲盒</b><small>免费开一次</small>','dailyFortune()')}
- ${btn('<span class="qIcon">🏆</span><b>7天挑战</b><small>完成有证书</small>','challengeSheet()')}
+ ${btn('<span class="qIcon">🧊</span><b>冰箱配餐</b><small>存货变一餐，不用买菜</small>','fridgeSheet()')}
+ ${btn('<span class="qIcon">🎁</span><b>今日盲盒</b><small>每天免费抽一道</small>','dailyFortune()')}
+ ${btn('<span class="qIcon">🏆</span><b>7天挑战</b><small>完成拿证书</small>','challengeSheet()')}
  </div></section>`
 }
 const _homeInnov=home
@@ -6457,7 +6478,7 @@ function applyScenario(){
  save();offset=0;go(1);toast('场景计划已应用到周计划')
 }
 function scenarioStrip(){
- return `<section class="scenarioCard"><div class="line"><b>🎯 你是哪种生活？</b><small>点一下生成餐单</small></div>
+ return `<section class="scenarioCard"><div class="line"><b>🎯 你是哪种生活？</b><small>点一下，餐单和数字直接生成</small></div>
  <div class="scenarioGrid">${SCENARIOS.map(sc=>btn(
   `<span class="qIcon">${sc.icon}</span><b>${sc.name}</b><small>${sc.sub}</small>`,
   `scenarioSheet("${sc.id}")`,'quickBtn')).join('')}</div></section>`
@@ -6881,6 +6902,12 @@ showLanding=function(){
  <p class="desireSub">这顿吃什么，3秒有人替你决定。每天纠结、外卖又贵又油、减脂饿到崩、增肌总吃不够——60秒诊断，先免费告诉你问题在哪。</p>
  <div class="desireSave"><b>¥${Math.max(0,Math.round((68-v.costAll)*30))}</b><span>照计划吃30天<br>预计比外卖省（估算）</span></div>
  <div class="landChips"><span>✨ 藏一种双面款人格</span><span>🍽️ 180道健康菜</span><span>🚫 不用注册</span></div>
+ <div class="landFeatures">
+  <span><b>🧊 冰箱配餐</b><small>存货变一餐</small></span>
+  <span><b>🧩 营养补齐</b><small>缺啥一键补</small></span>
+  <span><b>🐷 省钱账本</b><small>省了多少看得见</small></span>
+  <span><b>🏆 7天挑战</b><small>完成拿证书</small></span>
+ </div>
  </div>
  ${action('60秒免费诊断 →','funnelStart()')}
  <div class="landLinks">${btn('免费测我的吃饭人格','funnelStart()','mini')}
@@ -6918,61 +6945,57 @@ paywallHTML=function(feature){
  ${action('¥9.9 解锁我的30天计划','submitActivation()')}
  <p class="trustLine">🔒 数据只存本机浏览器，不上传 · 一次买断无续费 · 换设备可重新输入激活码 · 售后/退款通过购买渠道联系卖家 · 营养与价格为估算，非医疗建议</p></div>`
 }
-// ---- 首页减法：一个主行动 + 30天进度 + 省钱大数字 + 人格 ----
-function desireHero(){
- const i=nextSlot(),m=plan()[i],name=names[i]||'加餐'
+// ---- 主页恢复功能展示型：用功能特点吸引用户，不藏入口 ----
+// 用户明确要求按上一版主页内容（美观、功能清楚），不要越砍越不知道具体功能。
+// 保留诊断漏斗/锁定预览/付费墙，但诊断只做醒目横幅，不替代主页内容。
+function diagnosisBanner(){
  const p=db.personality?personaById(db.personality.id):null
- const x=db.identity?identityById(db.identity.id):null
- const v=todayValue(),s=ledgerStats()
- const picked=(m.picked||m.custom||m.locked)&&!showPair
- const main=m.ate?btn('🎁 开今日盲盒，下一顿不用想','dailyFortune()','desireMain')
-  :picked?btn('吃完了 ✓ 记上这一餐',`mark(${i})`,'desireMain')
-  :btn('⚡ 一键安排今天','autoPlanToday()','desireMain')
- let progress=''
  if(isPaid()&&db.plan30){
-  const start=db.plan30.start
-  const dayIdx=Math.min(30,Math.max(1,Math.round((dt(0)-new Date(start+'T12:00:00'))/86400000)+1))
-  progress=`<div class="desireProg"><div class="line"><b>🗓️ 30天计划 · 第 ${dayIdx}/30 天</b>${btn('看计划','plan30Sheet()','mini')}</div>${bar(dayIdx,30,'#ffda72')}</div>`
- }else if(db.diagnosis){
-  progress=`<div class="desireProg"><div class="line"><b>🗓️ 你的30天计划已生成</b><span>🔒</span></div>
-  <p>前3天免费看，后面按「${p?p.name:'你'}」排好了。</p>${btn('¥9.9 打开30天计划 →','unlock("30天计划")','desireProgBtn')}</div>`
- }else{
-  progress=`<div class="desireProg"><div class="line"><b>🎯 60秒诊断还没做</b><span>免费</span></div>
-  <p>测人格、找3个问题、30天菜单直接排好。</p>${btn('开始60秒诊断 →','funnelStart()','desireProgBtn')}</div>`
+  const dayIdx=Math.min(30,Math.max(1,Math.round((dt(0)-new Date(db.plan30.start+'T12:00:00'))/86400000)+1))
+  return `<section class="diagBanner paid"><div class="grow"><small>🗓️ 你的专属计划进行中</small>
+  <b>30天计划 · 第 ${dayIdx}/30 天</b><p>菜单、采购和档案都排好了，照着吃就行。</p></div>
+  ${btn('看30天计划','plan30Sheet()','diagBannerBtn')}</section>`
  }
- return `<section class="hookBar desireHome">
-  <div class="desireHomeTop"><div class="grow">
-   <b>${p?p.name+(x?' · '+x.name:''):'今天也好好吃饭'}</b>
-   <p>${dailyLine()}</p>
-   <small>懂你指数 ${knowScore().total}%${isPaid()?' · '+archiveNo():''}</small></div>
-   ${typeof mascot==='function'?mascot(m.ate):''}${founderBadge()}</div>
-  <div class="desireToday">${btn(mealPic(m),`meal(${i})`,'desireDish')}
-   <div class="grow"><small>${name}${m.ate?' · 已记录':picked?' · 就这么吃':' · 想吃哪一口？'}</small>
-   <h2>${titleOf(m)}</h2>
-   <p>食材约 ${cost(stats(m))} · ${kcal(stats(m))} 千卡 · 蛋白 ${Math.round(stats(m)[1])}g</p>
-   <div class="desireSaveLine">今天预计比外卖省约 <b>¥${v.planned.toFixed(0)}</b>${s.saved>0?' · 累计已省 ¥'+s.saved.toFixed(0):''}</div>
-   </div></div>
-  ${main}
-  <div class="landLinks">${btn('🎲 这顿帮我选','quickPick("reroll")','mini')}
-  ${btn('换个餐次',`courseSelect(${i})`,'mini')}
-  ${btn('饮食问卷','openSurvey()','mini')}</div>
-  ${progress}
- </section>`
+ if(db.diagnosis){
+  return `<section class="diagBanner"><div class="grow"><small>🎯 60秒诊断已完成</small>
+  <b>你的30天计划已经生成</b><p>前3天免费看，后面按「${p?p.name:'你'}」的口味和目标排好了。</p></div>
+  ${btn('¥9.9 打开计划 →','unlock("30天计划")','diagBannerBtn')}</section>`
+ }
+ return `<section class="diagBanner"><div class="grow"><small>🎯 60秒免费诊断</small>
+ <b>先免费告诉你3个饮食问题</b><p>测吃饭人格、算30天预计省多少钱，菜单直接排好。</p></div>
+ ${btn('开始诊断 →','funnelStart()','diagBannerBtn')}</section>`
 }
+function featureShowcase(){
+ const lock=isPaid()?'':' 🔒'
+ const items=[
+  ['🍽️','180道健康菜','家常、健身、地方风味都有','go(2)',''],
+  ['🗓️','30天专属计划','不用想，照着吃就行',isPaid()?'plan30Sheet()':'unlock("30天计划")',lock],
+  ['🐷','省钱账本','比外卖省多少，看得见','go(4)',''],
+  ['🧬','口味DNA','越用越懂你的口味','deepReport()',''],
+  ['🔍','吃后洞察','哪种餐让你不饿不犯困','deepReport()',lock],
+  ['🏆','7天挑战证书','不点外卖、蛋白达标一起跑','challengeSheet()','']]
+ return `<section class="featureCard"><div class="showHead"><div><h2>食刻能帮你什么？</h2>
+ <p>不是菜谱大全，是替你决定、替你省钱、越用越懂你的饮食档案。</p></div><span>¥9.9 买断完整版</span></div>
+ <div class="featureGrid">${items.map(([icon,name,sub,fn,tag])=>
+  btn(`<span class="qIcon">${icon}</span><b>${name}${tag}</b><small>${sub}</small>`,fn,'featureBtn')).join('')}</div></section>`
+}
+const showHead=(title,sub)=>`<div class="showHead sectionHead"><div><h2>${title}</h2><p>${sub}</p></div></div>`
 const _homeDesire=home
 home=function(){
  if(offset!==0)return _homeDesire()
- const fold=(title,body)=>`<details class="desireFold"><summary>${title}</summary>${body}</details>`
- const quick=`<div class="quickGrid">${QUICK.map(([id,icon,name,sub])=>
-  btn(`<span class="qIcon">${icon}</span><b>${name}</b><small>${sub}</small>${db.quickLast===id?'<span class="qLast">上次用</span>':''}`,
-   `quickPick("${id}")`,'quickBtn'+(db.quickLast===id?' last':''))).join('')}</div>`
- return head(logo,dateBtn())+desireHero()+mealListLite()
-  +fold('⚡ 懒人快捷 · 点一下出结果',quick)
-  +fold('📁 我的档案 · 冰箱 / 盲盒 / 挑战',archiveStrip()+valueBar()+statusLite())
-  +fold('🎯 按生活选场景 · 营养补齐',scenarioStrip()+nutritionCard())
-  +fold('🍽️ 本周餐桌 · 饭搭子 · 饮水',entryRow()
-   +`<div class="card top">${btn(`<div class="row">${I('water',19)}<strong>饮水记录</strong></div><div class="row">${db.water[key()]||0} / ${db.goal} ml ${I('plus',18)}</div>`,'water()','line full')}${bar(db.water[key()]||0,db.goal,'#5da0d2')}</div>`)
+ const nudge=homeNudge()
+ const html=todayHook()+diagnosisBanner()+liteDinnerTop()
+  +showHead('你的饮食档案','懂你指数、口味DNA和省钱账本，记录越多越懂你。')
+  +archiveStrip()+valueBar()+statusLite()+featureShowcase()
+  +showHead('按你的生活选','学生省钱、上班带饭、减脂不挨饿、增肌吃够蛋白，点一下生成餐单。')
+  +scenarioStrip()+nudge
+  +showHead('今天吃得够不够？','蔬菜、水果、奶、豆和坚果缺什么，一键补上，不用自己算。')
+  +nutritionCard()+mealListLite()+entryRow()
+  +`<div class="card top">${btn(`<div class="row">${I('water',19)}<strong>饮水记录</strong></div><div class="row">${db.water[key()]||0} / ${db.goal} ml ${I('plus',18)}</div>`,'water()','line full')}${bar(db.water[key()]||0,db.goal,'#5da0d2')}</div>`
   +`<p class="note center">食材价格和营养值均为估算 · 菜品图为 AI 示意</p>`
+ const shown=html.match(/data-nudge="(\w+)"/)
+ if(shown)markNudgeShown(shown[1])
+ return html.replace('记一餐，开启连续记录','断了也没关系，记一餐就重新开始')
 }
 // ---- 分享图升级：钩子文案 + 产品名 + 真实二维码 ----
 skShare=function(title,subtitle,rows,foot,filename){
