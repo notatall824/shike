@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#154b39"><meta name="description" content="食刻：先测你的饮食人格，再让菜单按增肌/减脂/健康日常目标排好。62 道菜谱、七天专属计划、训练日调整、采购清单，免费测人格，¥9.9 解锁完整版。"><meta property="og:type" content="website"><meta property="og:title" content="食刻 · 这顿吃什么"><meta property="og:description" content="测测你的饮食人格：猎奇尝鲜家还是蛋白冲锋手？免费测试+分享图，完整版按目标排好一周菜单。"><meta property="og:image" content="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="食刻"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>食刻 · 这顿吃什么｜饮食人格测试</title><style>
+<meta name="theme-color" content="#154b39"><meta name="description" content="食刻：先测你的饮食人格，再让菜单按增肌/减脂/健康日常目标排好。100 道菜谱、七天专属计划、训练日调整、采购清单，免费测人格，¥9.9 解锁完整版。"><meta property="og:type" content="website"><meta property="og:title" content="食刻 · 这顿吃什么"><meta property="og:description" content="测测你的饮食人格：猎奇尝鲜家还是蛋白冲锋手？免费测试+分享图，完整版按目标排好一周菜单。"><meta property="og:image" content="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="食刻"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>食刻 · 这顿吃什么｜饮食人格测试</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#f6f7f2;--ink:#15291f;--dim:#6c786e;--green:#19734f;--light:#e6f3e8;--line:#e9ede6;--p:18px}
 body{background:#e5ebe3;font:14px/1.52 -apple-system,BlinkMacSystemFont,Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;min-width:0;border:none;background:none;padding:0}button{cursor:pointer;text-align:inherit;touch-action:manipulation}button:active{opacity:.77}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4aa67e;outline-offset:1px}img{object-fit:cover;width:100%;display:block}svg{vertical-align:middle;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.9px}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:16px}strong{font-size:15px}small,.dim{color:var(--dim);font-size:12px}.green{color:var(--green)}.muted,.note{font-size:12px;color:var(--dim);line-height:1.75}.note{margin-top:13px}.alert{color:#ae541f}.row,.line,.center,.title,header,nav,.chip,.circle,.mini,.cta,.tag,.tick,.seg,.fav{display:flex;align-items:center;gap:8px}.line,.title,header{justify-content:space-between}.center,.circle,.chip,.tag,.tick,.cta,.seg,.fav{justify-content:center}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:10px}.full{width:100%}.top{margin-top:14px}.end{margin-bottom:14px}.mini{gap:3px;font-size:13px;color:var(--green);font-weight:550;min-height:34px}.title{margin:14px 0 8px;min-height:32px}header{height:65px}.card{background:white;border-radius:19px;padding:16px;box-shadow:0 2px 7px #17280f03}.soft{background:var(--light)!important;color:var(--green)!important}.tag,.chip{display:inline-flex;border-radius:14px;font-size:12px;padding:4px 9px;gap:5px;background:#eff2eb;color:#465548}.chip{border-radius:24px;font-weight:550;padding:9px 14px;font-size:13px}.active,.cta,.checked{background:var(--green)!important;color:white!important}.cta{border-radius:16px;font-size:15px;font-weight:bold;padding:0 16px;min-height:47px}.cta.soft{background:var(--light)!important;color:var(--green)!important}.circle,.tick,.fav{border-radius:50%;height:36px;width:36px;background:#f2f5ef;flex-shrink:0}.tick{height:31px;width:31px;border:1.5px solid #d5e4d7;background:#fafcf8;color:var(--green)}.checked{border-color:transparent}.block{padding:13px 0;border-bottom:1px solid var(--line)}.block:last-child{border:none}.seg{padding:4px;background:#e8ede5;border-radius:16px;gap:2px}.seg button{flex:1;text-align:center;padding:8px 0;font-size:13px;border-radius:12px}.seg .current{background:white;box-shadow:0 2px 4px #1231;font-weight:bold}.bar{margin-top:6px;background:#edf1eb;border-radius:10px;height:6px;overflow:hidden}.bar div{height:100%;border-radius:10px}
@@ -246,6 +246,24 @@ img[data-sk]{background:#eef3e6}
 
 .scroll button:nth-child(n+6){display:none}
 .meal .clock{white-space:nowrap}
+/* 微量营养体系 */
+.nutriCard{background:#fff;border:1px solid #e3ecd9;border-radius:18px;padding:14px 16px;margin:14px 0}
+.nutriCard .note{margin:4px 0 10px}
+.nutriRow{display:grid;grid-template-columns:86px 1fr 76px;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.nutriRow .bar{height:8px;margin-top:0}
+.nutriRow small{text-align:right;color:#6a7d65}
+.nutriGap{margin:10px 0 8px;font-size:14px}
+.nutriPick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f4f8ec;border:1px solid #dde8cc;border-radius:14px;padding:8px 10px;margin-top:8px}
+.nutriPick .nutriPic{width:52px;height:52px;object-fit:cover;border-radius:10px}
+.nutriPick small{display:block;color:#6a7d65;margin-top:2px}
+.nutriAdd{color:#154b39;font-weight:700;white-space:nowrap}
+.nutriFilters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.nutriTags{display:inline-flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.nutriTags span{background:#eef6e4;color:#3d6b35;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:600}
+.nutriPanel{background:#fff;border:1px solid #e3ecd9;border-radius:16px;padding:12px 14px;margin:12px 0}
+.nutriGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px;text-align:center}
+.nutriGrid b{display:block;font-size:15px}
+.nutriGrid small{color:#6a7d65}
 </style></head><body><div id="app"><main><div class="skSkel"><div class="skLogo">🥗 食刻</div><p>这顿吃什么，不用想——正在给你安排…</p><div class="skBar"></div><div class="skBar short"></div></div></main><nav></nav><div id="toast" role="status"></div></div><dialog aria-labelledby="sheetTitle"><div class="sheet"></div></dialog><script>
 const images={};
 /*
@@ -2847,15 +2865,15 @@ const foodDB={
  糙米:[360,7.5,76,2.7,.85,'干'],鸡胸肉:[120,22.5,0,2.6,2.3,'生'],西兰花:[34,2.8,6.6,.4,.95],鸡蛋:[143,12.6,.7,9.5,1.5,'去壳'],小番茄:[18,.9,3.9,.2,1.5],
  大米:[350,7,78,.7,.6,'干'],三文鱼:[208,20,0,13,12,'生'],黄瓜:[15,.7,3.6,.1,.65],牛油果:[160,2,8.5,14.7,3.8],芝麻:[573,18,23,50,3.5],
  瘦牛肉:[150,21,0,7,6.2,'生'],彩椒:[30,1,6,.3,1.2],小青菜:[15,1.5,2,.2,.6],食用油:[900,0,0,100,1.4],红薯:[86,1.6,20,.1,.6],北豆腐:[116,12,3,6,.7],虾仁:[85,20,.2,.5,6,'生'],苹果:[52,.3,14,.2,1],无糖豆浆:[33,3,1.8,1.6,.75,'熟'],核桃仁:[654,15,14,65,5],
- 全麦吐司:[250,10,45,4,2.7],玉米粒:[96,3.4,21,1.5,1.1],原味酸奶:[75,3.6,9,2.8,1.7],即食麦片:[405,10,68,10,2.6],番茄:[18,.9,3.9,.2,.7],毛豆仁:[125,12,10,5,1.8],荞麦面:[345,12,70,2.5,1.5,'干'],胡萝卜:[41,.9,10,.2,.5],鲈鱼片:[105,19,0,3.4,5.6,'生'],香菇:[26,2.2,5,.3,1.5],瘦猪肉:[145,21,0,6.5,3,'生'],生菜:[15,1.4,3,.2,.8],土豆:[77,2,17,.1,.5],南瓜:[26,1,6.5,.1,.5],挂面:[350,11,72,1.5,.9,'干'],花生:[567,26,16,49,2.5],橙子:[47,.9,12,.1,.95],梨:[57,.4,15,.1,.85],菠菜:[23,2.9,3.6,.4,.9],巴沙鱼片:[90,17,0,2.4,2.7,'生'],小米:[361,9,75,3,1.3,'干'],紫薯:[90,1.6,21,.2,.9],鲜牛肉丸:[185,14,8,11,5,'生'],米饭:[130,2.7,28,.3,.4,'熟'],糙米饭:[123,2.7,25.6,1,.5,'熟'],希腊酸奶:[59, 10, 3.6, 0.4, 3.2],鸡腿肉:[140, 20, 0, 6, 2.0, "生"],牛腱:[125, 21, 1, 4, 5.5, "生"],草鱼片:[113, 17, 0, 4.5, 3.2, "生"],鱿鱼:[75, 15, 3, 0.7, 4.5, "生"],内酯豆腐:[55, 5, 2.5, 2.8, 0.6],千张:[257, 24, 12, 13, 1.6],豆腐干:[140, 16, 5, 6, 1.4],全麦馒头:[223, 7, 47, 1.5, 1.2],山药:[57, 1.9, 12, 0.2, 1.0],红枣:[264, 3.2, 67, 0.5, 3.0],冬瓜:[11, 0.4, 2.6, 0.1, 0.4],白菜:[13, 1.5, 2.2, 0.1, 0.4],豆芽:[18, 2.1, 2.9, 0.1, 0.5],尖椒:[22, 1, 5, 0.2, 0.8],洋葱:[40, 1.1, 9, 0.1, 0.5],金针菇:[32, 2.4, 6, 0.4, 1.2],木耳:[27, 1.5, 6, 0.2, 1.5, "泡发"],海带:[13, 1.2, 2.1, 0.1, 0.8],魔芋丝:[6, 0, 1.5, 0, 0.8],西葫芦:[17, 1.2, 3.1, 0.2, 0.6],茄子:[23, 1.1, 5, 0.2, 0.6],四季豆:[31, 2, 7, 0.2, 0.9],芹菜:[16, 0.8, 3.3, 0.2, 0.6],秋葵:[25, 2, 7, 0.1, 1.5],莲藕:[47, 1.6, 11, 0.1, 0.8],粉丝:[340, 0.5, 84, 0.2, 1.2, "干"],花生酱:[590, 25, 20, 50, 2.8],蛋白粉:[380, 75, 8, 4, 8.0, "粉"]}
+ 全麦吐司:[250,10,45,4,2.7],玉米粒:[96,3.4,21,1.5,1.1],原味酸奶:[75,3.6,9,2.8,1.7],即食麦片:[405,10,68,10,2.6],番茄:[18,.9,3.9,.2,.7],毛豆仁:[125,12,10,5,1.8],荞麦面:[345,12,70,2.5,1.5,'干'],胡萝卜:[41,.9,10,.2,.5],鲈鱼片:[105,19,0,3.4,5.6,'生'],香菇:[26,2.2,5,.3,1.5],瘦猪肉:[145,21,0,6.5,3,'生'],生菜:[15,1.4,3,.2,.8],土豆:[77,2,17,.1,.5],南瓜:[26,1,6.5,.1,.5],挂面:[350,11,72,1.5,.9,'干'],花生:[567,26,16,49,2.5],橙子:[47,.9,12,.1,.95],梨:[57,.4,15,.1,.85],菠菜:[23,2.9,3.6,.4,.9],巴沙鱼片:[90,17,0,2.4,2.7,'生'],小米:[361,9,75,3,1.3,'干'],紫薯:[90,1.6,21,.2,.9],鲜牛肉丸:[185,14,8,11,5,'生'],米饭:[130,2.7,28,.3,.4,'熟'],糙米饭:[123,2.7,25.6,1,.5,'熟'],希腊酸奶:[59, 10, 3.6, 0.4, 3.2],鸡腿肉:[140, 20, 0, 6, 2.0, "生"],牛腱:[125, 21, 1, 4, 5.5, "生"],草鱼片:[113, 17, 0, 4.5, 3.2, "生"],鱿鱼:[75, 15, 3, 0.7, 4.5, "生"],内酯豆腐:[55, 5, 2.5, 2.8, 0.6],千张:[257, 24, 12, 13, 1.6],豆腐干:[140, 16, 5, 6, 1.4],全麦馒头:[223, 7, 47, 1.5, 1.2],山药:[57, 1.9, 12, 0.2, 1.0],红枣:[264, 3.2, 67, 0.5, 3.0],冬瓜:[11, 0.4, 2.6, 0.1, 0.4],白菜:[13, 1.5, 2.2, 0.1, 0.4],豆芽:[18, 2.1, 2.9, 0.1, 0.5],尖椒:[22, 1, 5, 0.2, 0.8],洋葱:[40, 1.1, 9, 0.1, 0.5],金针菇:[32, 2.4, 6, 0.4, 1.2],木耳:[27, 1.5, 6, 0.2, 1.5, "泡发"],海带:[13, 1.2, 2.1, 0.1, 0.8],魔芋丝:[6, 0, 1.5, 0, 0.8],西葫芦:[17, 1.2, 3.1, 0.2, 0.6],茄子:[23, 1.1, 5, 0.2, 0.6],四季豆:[31, 2, 7, 0.2, 0.9],芹菜:[16, 0.8, 3.3, 0.2, 0.6],秋葵:[25, 2, 7, 0.1, 1.5],莲藕:[47, 1.6, 11, 0.1, 0.8],粉丝:[340, 0.5, 84, 0.2, 1.2, "干"],花生酱:[590, 25, 20, 50, 2.8],蛋白粉:[380, 75, 8, 4, 8.0, "粉"],猕猴桃:[61, 1.1, 15, 0.5, 2.2],皮蛋:[171, 13.6, 3.5, 11.3, 2.4],红豆:[324, 20.2, 63, 0.6, 1.1, "干"],薏米:[361, 12.8, 71, 3.3, 1.4, "干"],黑芝麻糊:[517, 14, 55, 27, 3.0, "粉"],全麦饼:[260, 8, 48, 3.5, 1.8],蒜苗:[37, 2.2, 7.9, 0.3, 0.9],羊肉:[118, 20.5, 0, 3.9, 6.5, "生"],凉皮:[117, 3.5, 25, 0.5, 1.0, "熟"],鸡翅根:[161, 19, 0, 9, 2.6, "生"],排骨:[264, 16.7, 0, 22, 4.2, "生"],奶酪:[328, 25, 1.3, 26, 6.0],藜麦:[368, 14, 64, 6, 3.2, "干"],秋刀鱼:[314, 18.8, 0, 25.9, 3.6, "生"],腰果:[553, 18, 30, 44, 6.5],葡萄干:[299, 3.1, 79, 0.5, 2.6],草莓:[32, 0.7, 7.7, 0.3, 3.0],芒果:[60, 0.8, 15, 0.4, 1.8],海苔:[177, 27, 44, 1.5, 8.0, "干"],金枪鱼:[132, 28, 0, 1.3, 7.0, "罐头"],银耳:[200, 10, 67, 1.4, 6.0, "干"],莲子:[344, 17.2, 67, 2, 4.5, "干"],枸杞:[258, 13.9, 47.2, 1.5, 6.0, "干"]}
 const categories=[
- ['主食谷薯','燕麦片','糙米','大米','红薯','全麦吐司','玉米粒','即食麦片','荞麦面','土豆','挂面','小米','紫薯','米饭','糙米饭','全麦馒头','粉丝'],
- ['肉蛋水产','鸡胸肉','鸡蛋','三文鱼','瘦牛肉','虾仁','鲈鱼片','瘦猪肉','巴沙鱼片','鲜牛肉丸','鸡腿肉','牛腱','草鱼片','鱿鱼'],
- ['奶及豆制品','牛奶','原味酸奶','北豆腐','无糖豆浆','毛豆仁','希腊酸奶','内酯豆腐','千张','豆腐干','蛋白粉'],
- ['蔬菜','西兰花','小番茄','黄瓜','彩椒','小青菜','番茄','胡萝卜','香菇','生菜','南瓜','菠菜','山药','冬瓜','白菜','豆芽','尖椒','洋葱','金针菇','木耳','海带','魔芋丝','西葫芦','茄子','四季豆','芹菜','秋葵','莲藕'],
- ['水果','香蕉','莓果','苹果','橙子','梨','红枣'],
- ['坚果和油脂','食用油','芝麻','核桃仁','杏仁','花生','牛油果','花生酱']]
-const avoid={'牛奶及酸奶':['牛奶','原味酸奶','希腊酸奶','蛋白粉'],'鸡蛋':['鸡蛋'],'猪肉':['瘦猪肉'],'牛肉':['瘦牛肉','鲜牛肉丸','牛腱'],'水产':['鲈鱼片','巴沙鱼片','虾仁','三文鱼','草鱼片','鱿鱼'],'坚果和花生':['杏仁','核桃仁','花生','花生酱'],'大豆制品':['无糖豆浆','毛豆仁','北豆腐','内酯豆腐','千张','豆腐干'],'所有肉类':['瘦牛肉','鲜牛肉丸','瘦猪肉','鸡胸肉','鲈鱼片','巴沙鱼片','三文鱼','虾仁','鸡腿肉','牛腱','草鱼片','鱿鱼']}
+ ['主食谷薯','燕麦片','糙米','大米','红薯','全麦吐司','玉米粒','即食麦片','荞麦面','土豆','挂面','小米','紫薯','米饭','糙米饭','全麦馒头','粉丝','红豆','薏米','全麦饼','凉皮','藜麦','莲子'],
+ ['肉蛋水产','鸡胸肉','鸡蛋','三文鱼','瘦牛肉','虾仁','鲈鱼片','瘦猪肉','巴沙鱼片','鲜牛肉丸','鸡腿肉','牛腱','草鱼片','鱿鱼','皮蛋','羊肉','鸡翅根','排骨','秋刀鱼','金枪鱼'],
+ ['奶及豆制品','牛奶','原味酸奶','北豆腐','无糖豆浆','毛豆仁','希腊酸奶','内酯豆腐','千张','豆腐干','蛋白粉','奶酪'],
+ ['蔬菜','西兰花','小番茄','黄瓜','彩椒','小青菜','番茄','胡萝卜','香菇','生菜','南瓜','菠菜','山药','冬瓜','白菜','豆芽','尖椒','洋葱','金针菇','木耳','海带','魔芋丝','西葫芦','茄子','四季豆','芹菜','秋葵','莲藕','蒜苗','海苔','银耳'],
+ ['水果','香蕉','莓果','苹果','橙子','梨','红枣','猕猴桃','葡萄干','草莓','芒果','枸杞'],
+ ['坚果和油脂','食用油','芝麻','核桃仁','杏仁','花生','牛油果','花生酱','黑芝麻糊','腰果']]
+const avoid={'牛奶及酸奶':['牛奶','原味酸奶','希腊酸奶','蛋白粉','奶酪'],'鸡蛋':['鸡蛋','皮蛋'],'猪肉':['瘦猪肉','排骨'],'牛肉':['瘦牛肉','鲜牛肉丸','牛腱'],'水产':['鲈鱼片','巴沙鱼片','虾仁','三文鱼','草鱼片','鱿鱼','秋刀鱼','金枪鱼'],'坚果和花生':['杏仁','核桃仁','花生','花生酱','腰果','黑芝麻糊'],'大豆制品':['无糖豆浆','毛豆仁','北豆腐','内酯豆腐','千张','豆腐干'],'所有肉类':['瘦牛肉','鲜牛肉丸','瘦猪肉','鸡胸肉','鲈鱼片','巴沙鱼片','三文鱼','虾仁','鸡腿肉','牛腱','草鱼片','鱿鱼','羊肉','鸡翅根','排骨','秋刀鱼','金枪鱼']}
 const names=['早餐','午餐','晚餐','加餐']
 const dishes=[
  ['莓果香蕉燕麦碗',0,8,{燕麦片:55,牛奶:200,香蕉:80,莓果:60,杏仁:10},'燕麦加牛奶，小火煮至浓稠。|香蕉切片，莓果洗净沥干。|把水果铺在燕麦上，撒入杏仁。'],
@@ -2919,7 +2937,45 @@ const dishes=[
  ["牛奶燕麦小杯", 2, 5, {"牛奶": 200, "燕麦片": 25}, "牛奶加热，倒入燕麦片。|静置三分钟泡软即可。"],
  ["香蕉花生酱吐司", 2, 5, {"全麦吐司": 60, "香蕉": 60, "花生酱": 12}, "全麦吐司烤至微脆，抹花生酱。|香蕉切片铺上。"],
  ["虾仁蒸蛋羹", 2, 12, {"鸡蛋": 100, "虾仁": 60}, "鸡蛋加一点五倍温水打散过筛。|摆上虾仁，蒸八分钟至凝固。|淋少许酱油和香油。"],
- ["蛋白粉香蕉奶昔", 2, 3, {"蛋白粉": 30, "香蕉": 80, "牛奶": 150}, "蛋白粉加牛奶摇匀。|香蕉压泥或切块放入，拌匀喝。"]
+ ["蛋白粉香蕉奶昔", 2, 3, {"蛋白粉": 30, "香蕉": 80, "牛奶": 150}, "蛋白粉加牛奶摇匀。|香蕉压泥或切块放入，拌匀喝。"],
+ ["猕猴桃酸奶燕麦碗", 0, 5, {"希腊酸奶": 150, "燕麦片": 35, "猕猴桃": 100, "核桃仁": 6}, "希腊酸奶倒入碗中，撒上燕麦片静置两分钟。|猕猴桃去皮切片铺上。|撒核桃仁碎，清爽开胃。"],
+ ["牛奶蒸蛋配全麦吐司", 0, 12, {"牛奶": 180, "鸡蛋": 100, "全麦吐司": 60}, "鸡蛋打散，加入牛奶搅匀过筛。|盖保鲜膜扎孔，蒸十分钟至凝固。|全麦吐司烤脆，蘸着奶香蛋羹吃。"],
+ ["皮蛋瘦肉粥", 0, 18, {"大米": 60, "瘦猪肉": 60, "皮蛋": 60, "小青菜": 50}, "大米加水熬成粥底，瘦肉切细丝。|皮蛋切小块，与肉丝一起下锅煮熟。|放小青菜碎，加盐和白胡椒，经典广式早餐。"],
+ ["葱油拌面配煎蛋", 0, 10, {"挂面": 80, "鸡蛋": 50, "小青菜": 80, "食用油": 8}, "挂面煮熟捞出，小青菜烫熟。|热油浇葱花做葱油，加酱油调成料汁。|面条拌匀，配一个煎至全熟的鸡蛋。"],
+ ["红豆薏米粥配鸡蛋", 0, 25, {"红豆": 30, "薏米": 30, "大米": 25, "鸡蛋": 50, "红枣": 10}, "红豆薏米提前浸泡，淘洗干净。|与大米红枣一起加水，小火熬至软烂。|鸡蛋煮熟剥壳，配粥吃，祛湿又饱腹。"],
+ ["黑芝麻糊配水煮蛋", 0, 6, {"黑芝麻糊": 35, "牛奶": 150, "鸡蛋": 100}, "黑芝麻糊用热牛奶冲调搅匀。|鸡蛋煮至全熟剥壳。|香浓芝麻糊配鸡蛋，补钙又顶饱。"],
+ ["蔬菜鸡蛋卷饼", 0, 12, {"全麦饼": 80, "鸡蛋": 100, "生菜": 50, "胡萝卜": 50, "食用油": 4}, "胡萝卜切丝炒软，鸡蛋摊成蛋皮。|全麦饼加热，放蛋皮、生菜和胡萝卜丝。|卷紧切段，刷少许甜面酱更香。"],
+ ["苹果燕麦牛奶粥", 0, 10, {"燕麦片": 45, "牛奶": 220, "苹果": 100, "葡萄干": 10}, "燕麦加牛奶小火煮至浓稠。|苹果切小丁放入，煮两分钟变软。|撒葡萄干，酸甜奶香，小孩也爱吃。"],
+ ["蒜苗回锅肉饭", 1, 18, {"大米": 80, "瘦猪肉": 130, "蒜苗": 100, "彩椒": 60, "食用油": 8}, "米饭备好，猪肉切片，蒜苗切段。|热锅少油煸炒肉片至微卷，加豆瓣酱炒出红油。|下蒜苗彩椒快炒断生，盖在饭上，川味下饭。"],
+ ["水煮牛肉配米饭", 1, 20, {"大米": 75, "瘦牛肉": 160, "豆芽": 120, "小青菜": 100, "食用油": 10}, "牛肉逆纹切片，用淀粉料酒抓匀；豆芽青菜焯熟垫碗底。|水开下牛肉片滑散，煮至变色连汤盛出。|浇热油激香辣椒花椒，配米饭，麻辣过瘾。"],
+ ["白切鸡配青菜饭", 1, 22, {"大米": 80, "鸡腿肉": 170, "小青菜": 150, "食用油": 4}, "鸡腿肉冷水下锅，加姜片煮至熟透捞出。|过凉水后斩块，皮爽肉嫩。|小青菜烫熟，配姜葱蘸料和米饭，粤式清淡。"],
+ ["蒜蓉粉丝蒸虾配米饭", 1, 16, {"大米": 65, "虾仁": 150, "粉丝": 35, "西兰花": 100, "食用油": 5}, "粉丝泡软铺盘底，虾仁开背摆上。|蒜末炒香铺在虾上，上锅蒸六分钟至熟透。|淋蒸鱼豉油，配西兰花和米饭。"],
+ ["地三鲜盖饭", 1, 18, {"大米": 80, "茄子": 150, "土豆": 130, "彩椒": 80, "食用油": 10}, "茄子土豆切滚刀块，彩椒切块。|少油把土豆茄子煎至表面金黄。|加酱油和少量水烧入味，下彩椒收汁盖饭，东北家常味。"],
+ ["羊肉胡萝卜焖饭", 1, 25, {"大米": 80, "羊肉": 130, "胡萝卜": 120, "洋葱": 60, "食用油": 7}, "羊肉切小块焯水，胡萝卜洋葱切丁。|少油炒香洋葱和羊肉，加水焖十五分钟。|连汤汁拌入米饭焖匀，西北风味，暖身补铁。"],
+ ["麻酱凉皮配黄瓜", 1, 8, {"凉皮": 250, "黄瓜": 120, "花生酱": 15, "芝麻": 4}, "凉皮切条，黄瓜切丝，豆芽焯熟垫底。|花生酱加温水和醋调成麻酱汁。|浇汁拌匀撒芝麻，夏天开胃，宿舍也能拌。"],
+ ["红烧鸡翅根配米饭", 1, 22, {"大米": 80, "鸡翅根": 180, "西兰花": 100, "食用油": 6}, "鸡翅根划两刀，冷水焯去血沫。|少油煎至表面金黄，加酱油冰糖和水。|小火烧至入味收汁，配西兰花和米饭。"],
+ ["鱼香肉丝盖饭", 1, 16, {"大米": 80, "瘦猪肉": 130, "胡萝卜": 70, "木耳": 60, "彩椒": 60, "食用油": 8}, "猪肉切丝上浆，胡萝卜木耳彩椒切丝。|热锅少油滑炒肉丝至变色盛出。|配菜炒断生，倒回肉丝浇鱼香汁，盖饭酸甜下饭。"],
+ ["番茄牛腩汤配米饭", 1, 30, {"大米": 70, "牛腱": 150, "番茄": 220, "土豆": 100, "食用油": 5}, "牛腱切块焯水，番茄切块炒出汁。|加水下牛肉小火炖二十五分钟至软。|下土豆炖熟，加盐调味，连汤配米饭。"],
+ ["玉米排骨汤配米饭", 1, 28, {"大米": 70, "排骨": 150, "玉米粒": 100, "胡萝卜": 80}, "排骨冷水下锅焯去血沫，捞出洗净。|加水下排骨胡萝卜，小火炖二十五分钟。|下玉米粒煮熟加盐，清甜软烂，老少皆宜。"],
+ ["南瓜鸡肉粥", 1, 20, {"大米": 60, "鸡胸肉": 100, "南瓜": 180, "香菇": 50}, "大米加水熬粥，南瓜切小块。|鸡胸肉切丁，香菇切片。|粥稠后下南瓜鸡肉香菇，熬至软烂，肠胃友好。"],
+ ["粉蒸排骨配南瓜", 1, 30, {"排骨": 170, "南瓜": 180, "大米": 60}, "排骨用蒸肉米粉和酱油拌匀腌十分钟。|南瓜切块垫碗底，排骨铺上。|上锅蒸二十五分钟至软烂脱骨，配米饭。"],
+ ["拍黄瓜配卤牛肉饭", 1, 10, {"大米": 80, "牛腱": 130, "黄瓜": 180, "芝麻": 3}, "牛腱提前卤好切片（或买成品卤牛肉）。|黄瓜拍碎切段，加醋和蒜末拌匀。|牛肉黄瓜配米饭，清爽带饭不回潮。"],
+ ["凯撒鸡肉沙拉配全麦吐司", 1, 15, {"鸡胸肉": 140, "生菜": 150, "鸡蛋": 50, "奶酪": 20, "全麦吐司": 50, "食用油": 4}, "鸡胸肉煎熟切片，鸡蛋煮熟切瓣。|生菜撕片垫底，摆鸡肉鸡蛋，撒奶酪碎。|全麦吐司烤脆切丁撒上，淋酸奶蒜蓉酱。"],
+ ["藜麦虾仁沙拉碗", 1, 16, {"藜麦": 55, "虾仁": 120, "牛油果": 50, "小番茄": 100, "生菜": 80}, "藜麦淘洗煮十五分钟，沥干放凉。|虾仁焯熟，牛油果切片，小番茄对半切。|全部装碗，淋柠檬汁和少许橄榄油拌匀。"],
+ ["照烧鸡腿便当", 1, 20, {"大米": 80, "鸡腿肉": 160, "西兰花": 100, "胡萝卜": 60, "食用油": 5}, "鸡腿肉去皮，少油煎至两面金黄熟透。|加酱油蜂蜜水收汁成照烧味，切块。|西兰花胡萝卜烫熟，与米饭装盒，带饭加热也好吃。"],
+ ["黑椒牛肉便当", 1, 16, {"大米": 80, "瘦牛肉": 150, "洋葱": 80, "彩椒": 80, "食用油": 7}, "牛肉逆纹切条，黑胡椒和酱油腌十分钟。|热锅少油大火快炒牛肉至变色。|下洋葱彩椒炒断生，盖饭装盒，上班族带饭。"],
+ ["香煎秋刀鱼配米饭", 1, 16, {"大米": 70, "秋刀鱼": 120, "西兰花": 120, "食用油": 4}, "秋刀鱼去内脏洗净，表面划刀抹盐。|热锅少油煎至两面金黄、中心熟透。|挤柠檬汁去腥，配西兰花和米饭，富含好脂肪。"],
+ ["牛肉拉面配青菜", 1, 18, {"挂面": 85, "瘦牛肉": 130, "小青菜": 120, "鸡蛋": 50, "食用油": 4}, "牛肉切片焯水，鸡蛋煮熟对半切。|水开下面条，煮至筋道捞入碗中。|浇牛肉清汤，摆青菜牛肉鸡蛋，西北拉面味。"],
+ ["每日坚果包", 2, 2, {"核桃仁": 8, "杏仁": 8, "腰果": 8, "葡萄干": 10}, "坚果和葡萄干按份装小盒。|下午饿了抓一包，优质脂肪加能量。"],
+ ["猕猴桃酸奶杯", 2, 3, {"原味酸奶": 150, "猕猴桃": 80}, "原味酸奶倒入杯中。|猕猴桃去皮切丁铺上，维C拉满。"],
+ ["水果酸奶沙拉", 2, 5, {"原味酸奶": 120, "苹果": 70, "橙子": 70, "香蕉": 50}, "苹果橙子香蕉切小块。|浇上原味酸奶拌匀，清爽解腻。"],
+ ["花生酱苹果三明治", 2, 5, {"全麦吐司": 60, "花生酱": 14, "苹果": 60}, "全麦吐司抹匀花生酱。|苹果切片夹入，对半切开，脆甜香浓。"],
+ ["奶酪鸡蛋饼", 2, 10, {"全麦饼": 60, "鸡蛋": 100, "奶酪": 25, "生菜": 40, "食用油": 3}, "鸡蛋摊成蛋皮，撒奶酪碎至融化。|全麦饼加热，放蛋饼和生菜卷起。|切段吃，补钙又顶饱。"],
+ ["草莓酸奶碗", 2, 4, {"希腊酸奶": 150, "草莓": 90, "燕麦片": 15}, "希腊酸奶打底，草莓洗净切半。|摆上草莓撒燕麦片，颜值和营养都有。"],
+ ["芒果酸奶杯", 2, 4, {"原味酸奶": 150, "芒果": 90}, "芒果去皮切丁，一半压泥拌酸奶。|另一半铺顶，香甜像甜品。"],
+ ["烤红薯奶酪", 2, 12, {"红薯": 220, "奶酪": 25}, "红薯洗净蒸熟或烤熟，对半剖开。|撒奶酪碎，微波一分钟至融化拉丝。"],
+ ["金枪鱼海苔饭团", 2, 10, {"米饭": 180, "金枪鱼": 70, "海苔": 3, "黄瓜": 50}, "金枪鱼沥干拌少许酸奶，黄瓜切丁。|米饭摊在保鲜膜上包入馅料捏成团。|裹上海苔，带出门吃方便。"],
+ ["银耳莲子羹", 2, 25, {"银耳": 12, "莲子": 25, "红枣": 15, "枸杞": 5}, "银耳泡发撕小朵，莲子去芯。|加水小火炖二十分钟至出胶。|下红枣枸杞再煮五分钟，软糯润燥。"]
 ]
 const calc=items=>[0,1,2,3,4].map(n=>sum(items.map(([k,g])=>foodDB[k][n]*g/100)))
 const stats=m=>calc(m.items)
@@ -4648,7 +4704,7 @@ const PAID_FEATURES=[
  ['周计划 + 采购清单','七天菜单、食材合并、预计花费一次看清'],
  ['体重趋势','7 日均值变化，按目标解读节奏'],
  ['成就与周报','蛋白达标天数、餐盘收藏、每周小结分享图']]
-const FREE_FEATURES=['饮食人格测试 + 报告','人格分享图','今日选菜（62 道菜谱）','饭搭子默契挑战','食谱浏览与收藏']
+const FREE_FEATURES=['饮食人格测试 + 报告','人格分享图','今日选菜（100 道菜谱）','饭搭子默契挑战','食谱浏览与收藏']
 function paywallHTML(feature){
  const focus=PAID_FEATURES.find(([t])=>feature&&t.includes(feature))
  return `<section class="lockCard"><span class="lockBadge">完整版 · 一次买断</span>
@@ -4694,7 +4750,7 @@ function lockedPage(titleText,feature,desc){
  <p class="lockPrice">${SK_PRICE} <small>一次买断 · 激活码解锁</small></p>
  <ul class="lockList">${PAID_FEATURES.map(([t,d])=>`<li><b>${t}</b>　${d}</li>`).join('')}</ul>
  ${btn('输入激活码解锁','unlock()','full cta lockCta')}</section>
- <p class="note top">免费版可以先测饮食人格、选今天这顿、玩饭搭子挑战、逛 62 道食谱。</p>
+ <p class="note top">免费版可以先测饮食人格、选今天这顿、玩饭搭子挑战、逛 100 道食谱。</p>
  <div class="row wrap">${btn('免费测饮食人格','personaStart()','chip')}${btn('看看今天吃什么','go(0)','chip')}</div>`
 }
 function lockedTeaser(titleText,desc){
@@ -5079,7 +5135,7 @@ const _profileLite=profile
 profile=function(){
  const saved=totalSaved(),streak=streakDays(),plates=allLog().length
  const card=`<section class="savedCard"><div class="vMain">${saved>0?`用食刻以来，估计已比点外卖省约 <b>¥${saved.toFixed(0)}</b>`:`照今天餐单吃，预计今天就能比外卖省约 <b>¥${todayValue().planned.toFixed(0)}</b>`}</div>
- <div class="vSub"><span>🔥 连续记录 <b>${streak} 天</b></span><span>🍽️ 记录 <b>${plates} 餐</b></span><span>${isPaid()?'完整版已解锁 ✓':'免费版白嫖中：人格报告 + 今日选菜 + 62 道食谱'}</span></div></section>`
+ <div class="vSub"><span>🔥 连续记录 <b>${streak} 天</b></span><span>🍽️ 记录 <b>${plates} 餐</b></span><span>${isPaid()?'完整版已解锁 ✓':'免费版白嫖中：人格报告 + 今日选菜 + 100 道食谱'}</span></div></section>`
  const html=_profileLite()
  const anchor='<div class="top">'
  return html.includes(anchor)?html.replace(anchor,card+anchor):card+html
@@ -5089,7 +5145,7 @@ profile=function(){
 const _paywallLite=paywallHTML
 paywallHTML=function(feature){
  const v=todayValue()
- const math=`<div class="payMath">🧮 <b>算笔账</b>：一顿外卖约 ¥26，完整版 <b>¥9.9 一次买断</b>，比一顿外卖还便宜。照今天餐单吃一天，预计比外卖省约 <b>¥${v.planned.toFixed(0)}</b>——省一天就回本还有剩。<br>免费版先白嫖：人格报告、今日选菜、62 道食谱、饭搭子挑战，用爽了再决定。</div>`
+ const math=`<div class="payMath">🧮 <b>算笔账</b>：一顿外卖约 ¥26，完整版 <b>¥9.9 一次买断</b>，比一顿外卖还便宜。照今天餐单吃一天，预计比外卖省约 <b>¥${v.planned.toFixed(0)}</b>——省一天就回本还有剩。<br>免费版先白嫖：人格报告、今日选菜、100 道食谱、饭搭子挑战，用爽了再决定。</div>`
  const html=_paywallLite(feature)
  return html.includes('<div class="actBox">')?html.replace('<div class="actBox">',math+'<div class="actBox">'):html+math
 }
@@ -5116,6 +5172,239 @@ showLanding=function(){
 // 首屏渲染后异步拉图，不挡主按钮
 if(typeof window!=='undefined'&&window.addEventListener){
  window.addEventListener('load',()=>setTimeout(skLoadImages,60))
+}
+
+// ===== 微量营养体系：膳食指南 + 健身双导向（大众优先，不堆术语）=====
+// MICRO 每100g估算：[膳食纤维g, 钙mg, 铁mg, 钾mg, 维生素Cmg, 维生素Dμg, Omega-3g]
+// 数值为常见食物成分表量级（中国食物成分表/USDA），界面统一标注「估算」，不冒充精确检测。
+const MICRO={
+燕麦片:[10.6,54,4.7,429,0,0,.1],牛奶:[0,104,.03,150,1,.1,0],香蕉:[2.6,5,.26,358,8.7,0,0],莓果:[3,20,.4,150,30,0,0],杏仁:[12.5,269,3.7,733,0,0,0],
+糙米:[3.5,23,1.5,268,0,0,0],鸡胸肉:[0,15,.7,256,0,.1,.03],西兰花:[2.6,47,.73,316,89,0,0],鸡蛋:[0,56,1.8,138,0,2.2,.03],小番茄:[1.2,10,.27,237,14,0,0],
+大米:[.6,13,.8,86,0,0,0],三文鱼:[0,11,.9,490,0,11,2.3],黄瓜:[.5,16,.28,147,2.8,0,0],牛油果:[6.7,12,.55,485,10,0,.11],芝麻:[11.8,620,14.6,468,0,0,.05],
+瘦牛肉:[0,9,2.8,318,0,.1,.03],彩椒:[2.1,7,.43,211,128,0,0],小青菜:[1.1,108,1.2,210,36,0,0],食用油:[0,0,0,0,0,0,1],红薯:[3,30,.61,337,2.4,0,0],
+北豆腐:[.6,138,1.6,121,0,0,.05],虾仁:[0,64,.3,259,0,.1,.3],苹果:[2.4,6,.12,107,4.6,0,0],无糖豆浆:[.4,10,.5,110,0,0,.05],核桃仁:[6.7,98,2.9,441,1.3,0,9.1],
+全麦吐司:[6,90,2.5,250,0,0,0],玉米粒:[2.4,2,.52,270,6.8,0,0],原味酸奶:[0,121,.05,155,.5,.1,0],即食麦片:[5,80,4,300,2,0,0],番茄:[1.2,10,.27,237,14,0,0],
+毛豆仁:[5.2,63,2.7,478,6,0,.2],荞麦面:[3.5,20,2,220,0,0,0],胡萝卜:[2.8,33,.3,320,5.9,0,0],鲈鱼片:[0,30,.6,320,0,1.5,.6],香菇:[2.5,3,.5,304,2,.2,0],
+瘦猪肉:[0,6,1.5,305,0,.2,.02],生菜:[1.3,36,.86,194,9.2,0,0],土豆:[2.2,12,.78,421,19.7,0,0],南瓜:[.5,21,.8,340,9,0,0],挂面:[2,20,1.5,120,0,0,0],
+花生:[8.5,92,4.6,705,0,0,0],橙子:[2.4,40,.1,181,53,0,0],梨:[3.1,9,.18,116,4.3,0,0],菠菜:[2.2,99,2.7,558,28,0,0],巴沙鱼片:[0,10,.2,300,0,.5,.1],
+小米:[1.6,41,5.1,284,0,0,0],紫薯:[2.5,25,.5,330,12,0,0],鲜牛肉丸:[.5,15,1.8,250,0,0,.02],米饭:[.4,7,.2,35,0,0,0],糙米饭:[1.8,10,.5,110,0,0,0],
+希腊酸奶:[0,110,.07,141,0,.1,0],鸡腿肉:[0,12,1.3,270,0,.2,.05],牛腱:[0,9,2.6,320,0,.1,.03],草鱼片:[0,38,.8,300,0,.8,.3],鱿鱼:[0,32,.7,246,0,0,.5],
+内酯豆腐:[.4,17,1.1,125,0,0,.03],千张:[1,313,3.6,150,0,0,.1],豆腐干:[1.5,308,4.9,140,0,0,.1],全麦馒头:[3,30,2,180,0,0,0],山药:[.8,16,.3,213,5,0,0],
+红枣:[6.2,64,2.3,524,14,0,0],冬瓜:[.8,19,.2,78,18,0,0],白菜:[1,50,.5,130,31,0,0],豆芽:[1.8,21,.8,149,8,0,0],尖椒:[2,12,.6,200,90,0,0],
+洋葱:[1.7,23,.21,146,7.4,0,0],金针菇:[2.7,6,1.4,195,2,.1,0],木耳:[2.6,34,5.5,152,3,0,0],海带:[1.6,46,1.1,246,2,0,0],魔芋丝:[2,10,.2,40,0,0,0],
+西葫芦:[1,15,.37,261,17.9,0,0],茄子:[2.9,9,.23,229,2.2,0,0],四季豆:[2.7,37,1,211,12.2,0,0],芹菜:[1.6,40,.2,260,8,0,0],秋葵:[3.2,82,.62,299,23,0,0],
+莲藕:[2.6,45,1.4,243,44,0,0],粉丝:[.5,10,.3,20,0,0,0],花生酱:[6,43,1.9,649,0,0,0],蛋白粉:[1,400,1,400,0,2,0],
+猕猴桃:[3,34,.31,312,93,0,0],皮蛋:[0,63,3.3,152,0,1,.03],红豆:[12.7,74,7.4,860,0,0,.1],薏米:[4,42,3.6,238,0,0,0],黑芝麻糊:[8,700,10,400,0,0,.1],
+全麦饼:[5,60,2.2,220,0,0,0],蒜苗:[1.9,48,1.1,226,35,0,0],羊肉:[0,9,2.3,310,0,.1,.05],凉皮:[1,15,.6,80,1,0,0],鸡翅根:[0,14,1,240,0,.2,.05],
+排骨:[0,6,1.6,260,0,.2,.02],奶酪:[0,721,.17,98,0,.6,.1],藜麦:[7,47,4.6,563,0,0,.2],秋刀鱼:[0,80,1.5,280,0,8,2.8],腰果:[3.3,37,6.7,660,.5,0,0],
+葡萄干:[3.7,50,1.9,749,2.3,0,0],草莓:[2,16,.41,153,58.8,0,0],芒果:[1.6,11,.16,168,36.4,0,0],海苔:[30,280,11,1800,20,0,.5],金枪鱼:[0,11,1,237,0,2,.3],
+银耳:[30,36,4.1,1588,0,0,0],莲子:[3,89,3.6,846,0,0,0],枸杞:[12,60,6.5,1000,48,0,0]}
+const microOf=items=>[0,1,2,3,4,5,6].map(n=>sum(items.map(([k,g])=>(MICRO[k]?MICRO[k][n]:0)*g/100)))
+const dishMicro=id=>microOf(raw(id))
+// 食物类别（膳食指南结构）
+const catFoods=name=>(categories.find(c=>c[0]===name)||[]).slice(1)
+const VEG=new Set(catFoods('蔬菜')),FRUIT=new Set(catFoods('水果'))
+const MILK=new Set(['牛奶','原味酸奶','希腊酸奶','奶酪'])
+const SOY_EQ={'北豆腐':.25,'内酯豆腐':.15,'千张':.6,'豆腐干':.5,'无糖豆浆':.08,'毛豆仁':.35}
+const NUTS=new Set(['核桃仁','杏仁','腰果','花生','花生酱','芝麻','黑芝麻糊'])
+const FISH=new Set(avoid['水产']),POULTRY=new Set(['鸡胸肉','鸡腿肉','鸡翅根']),EGGS=new Set(['鸡蛋','皮蛋'])
+const MEATS=new Set(['瘦猪肉','瘦牛肉','牛腱','鲜牛肉丸','羊肉','排骨'])
+function groupGrams(items){
+ const g={veg:0,fruit:0,milk:0,soy:0,nuts:0,fish:0,poultry:0,egg:0,meat:0}
+ for(const [k,grams] of items){
+  if(VEG.has(k))g.veg+=grams
+  if(FRUIT.has(k))g.fruit+=grams
+  if(MILK.has(k))g.milk+=grams
+  if(SOY_EQ[k])g.soy+=grams*SOY_EQ[k]
+  if(NUTS.has(k))g.nuts+=grams
+  if(FISH.has(k))g.fish+=grams
+  if(POULTRY.has(k))g.poultry+=grams
+  if(EGGS.has(k))g.egg+=grams
+  if(MEATS.has(k))g.meat+=grams
+ }
+ return g
+}
+const varietyOf=lists=>new Set(lists.flatMap(l=>(l||[]).filter(m=>m&&m.items).flatMap(m=>m.items.map(([k])=>k).filter(k=>k!=='食用油')))).size
+// 营养标签（单道原份量阈值）
+function nutriTags(id){
+ const m=dishMicro(id),tags=[]
+ if(m[0]>=5)tags.push('高纤维')
+ if(m[1]>=200)tags.push('补钙')
+ if(m[4]>=30)tags.push('富含维C')
+ if(m[2]>=3)tags.push('补铁')
+ if(m[6]>=.5)tags.push('优质脂肪')
+ if(m[3]>=600)tags.push('高钾')
+ return tags
+}
+const HOME_RE=/回锅|鱼香|地三鲜|红烧鸡翅|番茄炒蛋|麻婆豆腐|豆芽炒蛋|茄子四季豆|白菜猪肉|香菇肉丝|皮蛋瘦肉|葱油拌面|白切鸡|粉蒸排骨|玉米排骨|番茄牛腩|南瓜鸡肉粥|蒜苗|水煮牛肉/
+const BENTO_RE=/便当|盖饭|饭团|三明治|卷饼|卤牛肉饭|鸡丝荞麦凉面|鸡丝花生拌面|照烧|黑椒牛肉/
+// 今日营养覆盖（按今日餐单预计，《中国居民膳食指南2022》方向：蔬菜300-500g/水果200-350g/奶300g/豆+坚果约35g/纤维25g/钙800mg/维C100mg）
+const NUTRI_GOALS=[
+ ['veg','🥬 蔬菜',300,'g',g=>g.veg],
+ ['fruit','🍎 水果',200,'g',g=>g.fruit],
+ ['milk','🥛 奶制品',300,'g',g=>g.milk],
+ ['soyNut','🫘 豆+坚果',35,'g',g=>g.soy+g.nuts],
+ ['fiber','🌾 膳食纤维',25,'g',(g,m)=>m[0]],
+ ['calcium','🦴 钙',800,'mg',(g,m)=>m[1]],
+ ['vitC','🍊 维C',100,'mg',(g,m)=>m[4]],
+]
+function todayNutri(){
+ const list=plan(0).filter(m=>m&&m.items)
+ const items=list.flatMap(m=>m.items)
+ const g=groupGrams(items),m=microOf(items)
+ const rows=NUTRI_GOALS.map(([key,label,goal,unit,fn])=>{
+  const val=fn(g,m)
+  return {key,label,goal,unit,val,ratio:val/goal}
+ })
+ return {g,m,rows,variety:varietyOf([list])}
+}
+// 缺口补齐推荐：尊重忌口，按缺口营养密度选菜（加餐优先，其次早餐/正餐）
+function nutriRecommend(limit=3){
+ const {rows}=todayNutri()
+ const gaps=rows.filter(r=>r.ratio<0.85).sort((a,b)=>a.ratio-b.ratio)
+ const inPlan=new Set(plan(0).map(m=>m&&m.id))
+ const scoreFor=(id,gap)=>{
+  const items=raw(id),g=groupGrams(items),m=dishMicro(id),kcalv=calc(items)[0]||1
+  const amount={veg:g.veg,fruit:g.fruit,milk:g.milk,soyNut:g.soy+g.nuts,fiber:m[0],calcium:m[1],vitC:m[4]}[gap.key]||0
+  return amount/Math.max(60,kcalv)*100+(dishes[id][1]===2?6:dishes[id][1]===0?2:0)
+ }
+ const picks=[]
+ for(const gap of gaps){
+  const pool=dishes.map((d,id)=>id)
+   .filter(id=>fits(id,db.prefs)&&!paused(id)&&!inPlan.has(id)&&!picks.some(p=>p.id===id))
+   .map(id=>({id,s:scoreFor(id,gap)}))
+   .filter(o=>o.s>2).sort((a,b)=>b.s-a.s)
+  if(pool.length)picks.push({id:pool[0].id,gap})
+  if(picks.length>=limit)break
+ }
+ return {gaps,picks}
+}
+function addNutriDish(id){
+ const list=plan(0)
+ const meal=make(id);meal.locked=true;meal.picked=true
+ list.push(meal);save();render()
+ toast('已加进今天：'+dishes[id][0]+'，营养缺口补上了')
+}
+function nutritionCard(){
+ const t=todayNutri(),{gaps,picks}=nutriRecommend(2)
+ const weekLists=range(7).map(n=>db.plans[key(n)]).filter(l=>l&&l.length)
+ const weekVar=varietyOf(weekLists)
+ const fitness=db.goalMode&&db.goalMode.mode!=='daily'
+ const rowsHtml=t.rows.map(r=>`<div class="nutriRow"><span>${r.label}</span>${bar(Math.min(r.val,r.goal),r.goal,r.ratio>=0.85?'#5da85d':'#e0a63c')}<small>${Math.round(r.val)}/${r.goal}${r.unit}${r.ratio>=1?' ✓':''}</small></div>`).join('')
+ const gapText=gaps.length
+  ?`还差一点：${gaps.slice(0,3).map(r=>r.label.split(' ')[1]).join('、')}。点下面一键补上，不用自己算。`
+  :'今天蔬菜水果奶豆都齐了，营养结构很稳 ✓'
+ const pickHtml=picks.map(({id,gap})=>btn(
+  `${pic('f'+id,'nutriPic')}<span class="grow"><b>${dishes[id][0]}</b><small>补${gap.label.split(' ')[1]} · ${kcal(calc(raw(id)))}千卡 · ${cost(calc(raw(id)))}</small></span><span class="nutriAdd">＋加进今天</span>`,
+  `addNutriDish(${id})`,'nutriPick')).join('')
+ return `<section class="nutriCard">
+ <div class="line"><b>🧩 今日营养补齐</b><small>食物种类 ${t.variety}/12 种${weekLists.length>1?` · 本周 ${weekVar}/25 种`:''}</small></div>
+ <p class="note">按膳食指南看今天餐单预计覆盖（估算）：蔬菜、水果、奶、豆和坚果吃够没。</p>
+ ${rowsHtml}
+ <p class="nutriGap">${gapText}</p>
+ ${pickHtml}
+ ${fitness?`<p class="note">健身加看：钾约 ${Math.round(t.m[3])}mg、Omega-3 约 ${t.m[6].toFixed(1)}g、维D 约 ${t.m[5].toFixed(1)}μg（估算），深海鱼和坚果是主要来源。</p>`:''}
+ </section>`
+}
+// 首页插入营养补齐卡（餐单之前）
+const _homeNutri=home
+home=function(){
+ const html=_homeNutri()
+ if(offset!==0)return html
+ return html.includes('<div class="dailyList">')
+  ?html.replace('<div class="dailyList">',nutritionCard()+'<div class="dailyList">')
+  :html+nutritionCard()
+}
+// 快捷宫格：「换一道」换成「补营养」（这顿帮我选已覆盖随机）
+QUICK[7]=['nutrition','🧩','补营养','缺啥补啥']
+const _quickPoolNutri=quickPool
+quickPool=function(kind,slot){
+ if(kind!=='nutrition')return _quickPoolNutri(kind,slot)
+ const {picks}=nutriRecommend(8)
+ const seen=new Set(qSeen[kind]||[])
+ let pool=picks.map(({id,gap})=>({id,m:make(id),extra:true,gapKey:gap.key}))
+ // 缺口少时用带营养标签的加餐补足池子，换一道才有得换
+ const fill=dishes.map((d,id)=>id)
+  .filter(id=>dishes[id][1]===2&&fits(id,db.prefs)&&!pool.some(o=>o.id===id))
+  .map(id=>({id,m:make(id),extra:true,tagCount:nutriTags(id).length}))
+  .filter(o=>o.tagCount>0).sort((a,b)=>b.tagCount-a.tagCount)
+ pool=pool.concat(fill).slice(0,8)
+ return pool.map(o=>({...o,a:stats(o.m),score:(seen.has(o.id)?-60:0)+Math.random()*5}))
+  .sort((x,y)=>y.score-x.score)
+}
+const _quickWhyNutri=quickWhy
+quickWhy=function(kind,o){
+ if(kind!=='nutrition')return _quickWhyNutri(kind,o)
+ const tags=nutriTags(o.id)
+ return `按你今天餐单的缺口选的${tags.length?'，这道'+tags.join('、'):''}。${kcal(o.a)} 千卡，补上不超标。`
+}
+// 食谱页：筛选置顶全可见（换行不横滑），新增水果/坚果/补钙/高纤维/维C/家常/带饭
+const FILTERS=['全部','早餐','正餐','加餐','收藏','15分钟','8元内','高蛋白','低卡高蛋白','🍎水果','🥜坚果','🦴补钙','🌾高纤维','🍊维C','🏠家常菜','🍱带饭菜']
+function dishMatches(id){
+ const [name,type,time,items]=dishes[id]
+ const a=calc(raw(id)),g=groupGrams(raw(id)),m=dishMicro(id)
+ return [true,type===0,type===1,type===2,db.fav.includes(id),time<=15,a[4]<8,a[1]>=30,
+  type===1&&a[0]<=520&&a[1]>=33,
+  g.fruit>=50,g.nuts>=6,m[1]>=200,m[0]>=5,m[4]>=30,HOME_RE.test(name),BENTO_RE.test(name)][filter]
+}
+library=function(){
+ return head('食谱库',btn(I('heart',16,filter==4)+' 收藏 '+db.fav.length,'setFilter(filter==4?0:4)','chip '+(filter==4?'active':'')))+
+ `<div class="nutriFilters">${FILTERS.map((t,i)=>chip(t,`setFilter(${i})`,filter==i)).join('')}</div>
+ <label class="search row"><input id="find" class="grow" placeholder="搜索菜名或家里现有的食材" type="search" oninput="query=this.value;updateCards()"></label>
+ <div class="top" id="results">${cards()}</div>`
+}
+cards=function(){
+ const s=dishes.map(([name,type,time,items],id)=>{
+  if(!dishMatches(id)||!query.trim().split(/\s+/).every(k=>(name+Object.keys(items).join('')).includes(k)))return ''
+  const a=calc(raw(id)),fav=db.fav.includes(id),tags=nutriTags(id).slice(0,2)
+  return `<article class="recipe">${btn(pic('f'+id)+`<div class="desc"><h3>${name}</h3><small>${kcal(a)} 千卡 · 蛋白 ${round(a[1])}g · ${time} 分钟</small>${tags.length?`<div class="nutriTags">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="line"><b class="green">${cost(a)}</b>${fits(id,db.prefs)?'':tag('含忌口')}</div></div>`,`recipe(${id})`,'full')}${btn(I('heart',17,fav),`favorite(${id})`,'fav '+(fav?'saved':''),'收藏'+name)}</article>`
+ }).join('')
+ return s?`<div class="collection">${s}</div>`:`<div class="empty">暂无匹配食谱${action('查看全部','query="";setFilter(0)','soft top')}</div>`
+}
+// 菜品详情：营养区升级（微量估算 + 标签 + 食物类别）
+function nutriPanel(id){
+ const m=dishMicro(id),g=groupGrams(raw(id)),tags=nutriTags(id)
+ const cells=[['膳食纤维',m[0].toFixed(1)+'g'],['钙',Math.round(m[1])+'mg'],['铁',m[2].toFixed(1)+'mg'],
+  ['钾',Math.round(m[3])+'mg'],['维C',Math.round(m[4])+'mg'],['维D',m[5].toFixed(1)+'μg'],['Omega-3',m[6].toFixed(1)+'g']]
+ const groups=[['蔬菜',g.veg],['水果',g.fruit],['奶制品',g.milk],['鱼虾',g.fish],['禽肉',g.poultry],['蛋',g.egg]]
+  .filter(([,v])=>v>=20).map(([k,v])=>k+'约'+Math.round(v)+'g').join(' · ')
+ return `<div class="nutriPanel"><div class="line"><b>🧩 营养估算</b>${tags.length?`<span class="nutriTags">${tags.map(t=>`<span>${t}</span>`).join('')}</span>`:''}</div>
+ <div class="nutriGrid">${cells.map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join('')}</div>
+ ${groups?`<p class="note">这道含：${groups}。微量值为食物成分表估算，不是检测值。</p>`:'<p class="note">微量值为食物成分表估算，不是检测值。</p>'}</div>`
+}
+const _recipeNutri=recipe
+recipe=function(id){
+ const m=make(id)
+ show('食谱详情',foodhead(m)+(fits(id,db.prefs)?'':warn('含你排除的食材，请仔细核对。'))+nutriPanel(id)+title('一份用量',favBtn(id,`recipe(${id})`))+
+ `<div class="row wrap">${m.items.map(([k,g])=>tag(k+' '+weight(k,g))).join('')}</div>`+steps(m)+`<div class="bottom">${action('加入饮食计划',`chooseMealDate(${id},${offset})`)}</div>`)
+}
+// 生成逻辑纳入膳食结构：多试两个种子，在热量/蛋白/预算不劣化的前提下选食物种类更丰富的一版
+const _generateNutri=generate
+generate=function(n,p,seed=0,recent=[]){
+ const base=_generateNutri(n,p,seed,recent)
+ if(!base)return base
+ const score=list=>{
+  const items=list.filter(m=>m&&m.items).flatMap(m=>m.items)
+  const g=groupGrams(items)
+  return varietyOf([list])*2
+   +(g.veg>=400?8:g.veg/45)+(g.fruit>=200?8:g.fruit/12)+(g.milk>=300?8:g.milk/30)
+   +(g.soy+g.nuts>=35?6:(g.soy+g.nuts)/5)
+   +(g.fish>0?4:0)+(g.poultry>0?3:0)+(g.egg>0?3:0)
+ }
+ const baseTotals=totals(base),baseScore=score(base)
+ let best=base,bestScore=baseScore
+ for(const extraSeed of [seed+17,seed+41]){
+  const cand=_generateNutri(n,p,extraSeed,recent)
+  if(!cand)continue
+  const t=totals(cand)
+  // 硬约束不劣化：热量偏差不比原版大太多、蛋白不明显更低、预算不超原版太多
+  if(Math.abs(t[0]-p.energy)>Math.abs(baseTotals[0]-p.energy)+90)continue
+  if(t[1]<baseTotals[1]-8)continue
+  if(t[4]>Math.max(p.budget,baseTotals[4])+2)continue
+  const s=score(cand)
+  if(s>bestScore+1){best=cand;bestScore=s}
+ }
+ return best
 }
 
 render()
