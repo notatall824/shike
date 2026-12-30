@@ -491,6 +491,16 @@ img[data-sk]{background:#eef3e6}
 .signCard b{color:#154b39}.signCard p{margin:2px 0 0;font-size:13px;color:#68785d}
 .achPet{display:flex;justify-content:center}
 .pReport .petSvg,.dexHead .petSvg{margin:0 auto}
+
+/* 收费链路：购买区/步骤/售后/订单卡 */
+.buyBox{background:#fff;border:2px solid #154b39;border-radius:20px;padding:16px;margin:14px 0}
+.buyBox h3{margin:0 0 8px;color:#154b39}
+.buySteps{margin:8px 0;padding-left:22px;line-height:1.65}
+.buySteps li{margin:6px 0}
+.afterSales{background:#f3f7ec;border-radius:16px;padding:14px 16px;margin:14px 0;font-size:14px}
+.afterSales ul{margin:8px 0 0;padding-left:18px;line-height:1.65}
+.orderCard{background:#fff;border:1px solid #dfe8d2;border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.6}
+.orderCard .chip{margin:8px 8px 0 0}
 </style></head><body><div id="app"><main><div class="skSkel"><div class="skLogo">🥗 食刻</div><p>这顿吃什么，不用想——正在给你安排…</p><div class="skBar"></div><div class="skBar short"></div></div></main><nav></nav><div id="toast" role="status"></div></div><dialog aria-labelledby="sheetTitle"><div class="sheet"></div></dialog><script>
 const images={};
 /*
@@ -7424,6 +7434,93 @@ skShare=function(title,subtitle,rows,foot,filename){
  return src
 }
 ensurePet()
+
+
+// ===== 收费链路：购买入口（单点配置）+ 步骤说明 + 售后 + 本地订单记录 =====
+// 卖家开店后只需改下面 SK_COMMERCE 一处：buyUrl 填面包多/爱发电商品链接，
+// support 填微信号，全站付费墙/我的页/售后说明自动生效，无需改其他代码。
+const SK_COMMERCE={
+ buyUrl:'',                       // ← 开店后填商品链接，如 https://mbd.pub/o/bread/xxxx
+ channelName:'面包多 / 爱发电',    // 购买渠道名（展示用）
+ support:'微信：____（卖家填写）', // 售后联系方式
+ productUrl:'https://notatall824.github.io/shike/',
+ price:'¥9.9'
+}
+function commerceBuyReady(){return /^https:\/\//.test(SK_COMMERCE.buyUrl)}
+function buyNow(){
+ db.orderIntent={at:new Date().toISOString(),channel:commerceBuyReady()?SK_COMMERCE.channelName:'待开通'}
+ save()
+ if(commerceBuyReady()){
+  window.open(SK_COMMERCE.buyUrl,'_blank','noopener')
+  toast('已打开购买页，付款后把激活码粘贴回来输入即可')
+ }else purchaseGuide()
+}
+function purchaseStepsHTML(){
+ return `<ol class="buySteps">
+  <li><b>下单付款</b>：点「去购买」，在${SK_COMMERCE.channelName}付 ${SK_COMMERCE.price}（微信/支付宝，一次买断无续费）</li>
+  <li><b>收到激活码</b>：付款后自动发货（或卖家私信发送），形如 SK-XXXX-XXXX-XXXX</li>
+  <li><b>回来输入</b>：回到食刻，在下方粘贴激活码点「激活」</li>
+  <li><b>立刻兑现</b>：30 天计划马上生成打开，第一周采购清单一键复制</li></ol>`
+}
+function afterSalesHTML(){
+ return `<div class="afterSales"><b>售后与退款说明</b>
+ <ul>
+  <li>激活码一经成功激活，完整版即时交付，不支持无理由退款（下单前可先免费测人格、看样本报告）</li>
+  <li>码无效、打不开、付了没收到：免费补发新码，不让你白花钱</li>
+  <li>换手机/清缓存：重新输入同一个激活码即可恢复，不用再买</li>
+  <li>联系售后：${SK_COMMERCE.support}，或通过购买渠道订单页联系卖家</li>
+ </ul></div>`
+}
+function purchaseGuide(){
+ show('购买食刻完整版',`<section class="lockCard"><span class="lockBadge">一次买断 · ${SK_COMMERCE.price}</span>
+ <h2>四步带走你的30天计划</h2>${purchaseStepsHTML()}
+ ${commerceBuyReady()
+   ?action('去购买 · '+SK_COMMERCE.price,'buyNow()')
+   :`<p class="note" style="color:#d6edcc">自动购买渠道开通中（${SK_COMMERCE.channelName}）。现在想买可直接联系卖家：${SK_COMMERCE.support}，付款后发你激活码，流程一样。</p>`}
+ ${btn('我已有激活码，输入解锁','unlock()','full cta soft')}
+ </section>${afterSalesHTML()}
+ <p class="trustLine">🔒 数据只存本机 · 一次买断无续费 · 营养与价格为估算，非医疗建议</p>`)
+}
+// 付费墙注入购买区：去购买主按钮 + 步骤 + 售后，插在激活码输入框之前
+const _paywallCommerce=paywallHTML
+paywallHTML=function(feature){
+ const html=_paywallCommerce(feature)
+ const buyBox=`<section class="buyBox"><h3>还没买？${SK_COMMERCE.price} 一次买断</h3>
+ ${purchaseStepsHTML()}
+ ${action('🛒 去购买 · '+SK_COMMERCE.price+'（'+SK_COMMERCE.channelName+'）','buyNow()')}
+ <p class="note">已有激活码的直接在下方输入，不用重复购买。</p></section>`
+ const withBuy=html.includes('<div class="actBox">')
+  ?html.replace('<div class="actBox">',buyBox+'<div class="actBox">')
+  :html+buyBox
+ return withBuy+afterSalesHTML()
+}
+// 本地订单/激活状态记录：激活成功落一条订单记录，售后核对用（只存尾号）
+const _activateCommerce=activateCode
+activateCode=async function(raw){
+ const r=await _activateCommerce(raw)
+ if(r.ok&&db.license){
+  db.order={status:'activated',tail:db.license.tail,at:db.license.at,
+   channel:(db.orderIntent&&db.orderIntent.channel)||'激活码',price:SK_COMMERCE.price}
+  save()
+ }
+ return r
+}
+function orderStatusHTML(){
+ if(isPaid()){
+  const o=db.order||{}
+  return `<div class="orderCard">🧾 <b>订单状态：已激活完整版 ✓</b><br>
+  <small>激活码尾号 ${db.license.tail} · 激活于 ${String(db.license.at).slice(0,10)}${o.channel?' · 渠道 '+o.channel:''} · ${SK_COMMERCE.price} 一次买断<br>
+  换设备重新输入同一激活码即可恢复。售后：${SK_COMMERCE.support}</small></div>`
+ }
+ if(db.orderIntent)return `<div class="orderCard">🧾 <b>订单状态：待激活</b><br>
+ <small>你已点过去购买（${String(db.orderIntent.at).slice(0,10)}）。付款后把收到的激活码输入即可解锁；没收到码联系卖家补发：${SK_COMMERCE.support}</small>
+ ${btn('输入激活码','unlock()','chip')}${btn('去购买','buyNow()','chip')}</div>`
+ return `<div class="orderCard">🧾 <b>完整版 ${SK_COMMERCE.price} 一次买断</b><br>
+ <small>下单→收到激活码→回来输入→30天计划立刻生成。售后：${SK_COMMERCE.support}</small>
+ ${btn('🛒 去购买','buyNow()','chip')}${btn('已有激活码','unlock()','chip')}</div>`
+}
+const _profileCommerce=profile
+profile=function(){return _profileCommerce()+orderStatusHTML()}
 
 render()
 window.addEventListener('hashchange',duoFromLink)
